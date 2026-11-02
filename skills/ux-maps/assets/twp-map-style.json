@@ -1,0 +1,35 @@
+{
+  "$comment": "TWP signature MapLibre style — LIGHT basemap + blue-accent GeoJSON overlays. Free vector tiles from OpenFreeMap (no API key). Swap the source for Protomaps/pmtiles to self-host (good for offline or PostGIS-fed tiles). Colors mirror the TWP light tokens; edit here or bind to CSS vars. For a dark map, swap the basemap colors for the dark surface values.",
+  "version": 8,
+  "name": "TWP Light",
+  "glyphs": "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
+  "sources": {
+    "basemap": { "type": "vector", "url": "https://tiles.openfreemap.org/planet" },
+    "features": { "type": "geojson", "data": { "type": "FeatureCollection", "features": [] } }
+  },
+  "layers": [
+    { "id": "bg", "type": "background", "paint": { "background-color": "#FFFFFF" } },
+    { "id": "water", "type": "fill", "source": "basemap", "source-layer": "water",
+      "paint": { "fill-color": "#EAF0FB" } },
+    { "id": "land-use", "type": "fill", "source": "basemap", "source-layer": "landuse",
+      "paint": { "fill-color": "#F4F5F7", "fill-opacity": 0.8 } },
+    { "id": "roads", "type": "line", "source": "basemap", "source-layer": "transportation",
+      "paint": { "line-color": "#E3E5E9", "line-width": ["interpolate", ["linear"], ["zoom"], 6, 0.4, 16, 2] } },
+    { "id": "boundaries", "type": "line", "source": "basemap", "source-layer": "boundary",
+      "paint": { "line-color": "rgba(0,0,0,0.10)", "line-width": 1 } },
+    { "id": "place-labels", "type": "symbol", "source": "basemap", "source-layer": "place",
+      "layout": { "text-field": ["get", "name"], "text-font": ["Noto Sans Regular"], "text-size": 12 },
+      "paint": { "text-color": "#5B616E", "text-halo-color": "#FFFFFF", "text-halo-width": 1.5 } },
+
+    { "$comment": "---- signature GeoJSON overlays (accent #2563EB) ----" },
+    { "id": "feat-choropleth", "type": "fill", "source": "features", "filter": ["==", ["geometry-type"], "Polygon"],
+      "paint": { "fill-color": ["interpolate", ["linear"], ["coalesce", ["get", "value"], 0], 0, "#EAF0FB", 1, "#2563EB"], "fill-opacity": 0.7, "fill-outline-color": "rgba(0,0,0,0.10)" } },
+    { "id": "feat-line", "type": "line", "source": "features", "filter": ["==", ["geometry-type"], "LineString"],
+      "paint": { "line-color": "#2563EB", "line-width": 2 } },
+    { "id": "feat-points", "type": "circle", "source": "features", "filter": ["==", ["geometry-type"], "Point"],
+      "paint": { "circle-radius": 5, "circle-color": "#2563EB", "circle-stroke-color": "#FFFFFF", "circle-stroke-width": 2 } },
+    { "id": "feat-point-selected", "type": "circle", "source": "features",
+      "filter": ["all", ["==", ["geometry-type"], "Point"], ["==", ["get", "selected"], true]],
+      "paint": { "circle-radius": 8, "circle-color": "#2563EB", "circle-stroke-color": "#0A0A0A", "circle-stroke-width": 2 } }
+  ]
+}

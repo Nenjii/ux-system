@@ -1,0 +1,72 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "$comment": "TWP (The Walking Paradox) signature for WordPress block themes. Light-first: white + near-black primary, one swappable blue accent. Tokens under settings.custom become CSS variables --wp--custom--<keys>. Reference e.g. var(--wp--custom--accent). Ship in a child theme or your signature plugin. Swap the accent per project; keep black/white.",
+  "settings": {
+    "appearanceTools": true,
+    "layout": { "contentSize": "720px", "wideSize": "1200px" },
+    "color": {
+      "defaultPalette": false,
+      "custom": true,
+      "palette": [
+        { "slug": "canvas",  "name": "Canvas",  "color": "#FFFFFF" },
+        { "slug": "surface", "name": "Surface", "color": "#F4F5F7" },
+        { "slug": "ink",     "name": "Ink",     "color": "#0A0A0A" },
+        { "slug": "ink-2",   "name": "Ink muted","color": "#5B616E" },
+        { "slug": "accent",  "name": "Accent",  "color": "#2563EB" },
+        { "slug": "danger",  "name": "Danger",  "color": "#DC2626" }
+      ]
+    },
+    "typography": {
+      "defaultFontSizes": false,
+      "fluid": true,
+      "fontFamilies": [
+        { "slug": "ui",   "name": "UI",   "fontFamily": "Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" },
+        { "slug": "mono", "name": "Mono", "fontFamily": "'Geist Mono', 'JetBrains Mono', ui-monospace, monospace" }
+      ],
+      "fontSizes": [
+        { "slug": "ui",   "name": "UI 13",   "size": "13px" },
+        { "slug": "body", "name": "Body 16", "size": "16px" },
+        { "slug": "lg",   "name": "Large",   "size": "clamp(20px, 2.5vw, 28px)" },
+        { "slug": "xl",   "name": "Display", "size": "clamp(32px, 5vw, 56px)" }
+      ]
+    },
+    "spacing": {
+      "defaultSpacingSizes": false,
+      "spacingSizes": [
+        { "slug": "20", "name": "1", "size": "4px" },
+        { "slug": "30", "name": "2", "size": "8px" },
+        { "slug": "40", "name": "3", "size": "16px" },
+        { "slug": "50", "name": "4", "size": "24px" },
+        { "slug": "60", "name": "5", "size": "32px" },
+        { "slug": "70", "name": "6", "size": "40px" },
+        { "slug": "80", "name": "7", "size": "64px" }
+      ]
+    },
+    "border": { "color": true, "radius": true, "style": true, "width": true },
+    "custom": {
+      "canvas": "#FFFFFF",
+      "surface": { "1": "#FFFFFF", "2": "#F4F5F7", "3": "#FFFFFF" },
+      "border": "rgba(0,0,0,0.10)",
+      "ink": { "1": "#0A0A0A", "2": "#5B616E", "3": "rgba(0,0,0,0.40)" },
+      "accent": "#2563EB",
+      "accentInk": "#FFFFFF",
+      "radius": { "1": "4px", "2": "8px", "3": "12px", "4": "16px", "5": "24px" },
+      "dur": { "fast": "80ms", "base": "150ms", "enter": "240ms" },
+      "ease": "cubic-bezier(0.2,0,0,1)"
+    }
+  },
+  "styles": {
+    "color": { "background": "var(--wp--custom--canvas)", "text": "var(--wp--custom--ink--1)" },
+    "typography": { "fontFamily": "var(--wp--preset--font-family--ui)", "fontSize": "var(--wp--preset--font-size--body)", "letterSpacing": "-0.01em" },
+    "elements": {
+      "link":   { "color": { "text": "var(--wp--custom--accent)" } },
+      "button": {
+        "color":  { "background": "var(--wp--custom--accent)", "text": "var(--wp--custom--accent-ink)" },
+        "border": { "radius": "var(--wp--custom--radius--2)" },
+        "spacing":{ "padding": { "top": "8px", "bottom": "8px", "left": "16px", "right": "16px" } }
+      },
+      "heading": { "typography": { "fontWeight": "600" } }
+    }
+  }
+}

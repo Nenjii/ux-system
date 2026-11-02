@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TWP Blueprint — low-fi block map</title>
+  <style>
+    /* Intentionally GREY — a wireframe. No brand color, so the client reacts to
+       STRUCTURE and CONTENT, not aesthetics. Swap boxes for the real design after sign-off. */
+    :root{ --wf-line:#9aa0aa; --wf-box:#eceef1; --wf-ink:#3a3f47; --wf-label:#6b7280; --gap:12px; }
+    *{box-sizing:border-box}
+    body{margin:0;background:#f6f7f9;color:var(--wf-ink);
+      font:13px/1.5 ui-monospace,"Geist Mono",Menlo,monospace;padding:24px}
+    h1{font-size:15px;letter-spacing:.02em;margin:0 0 4px}
+    p.sub{color:var(--wf-label);margin:0 0 20px}
+    .page{max-width:1120px;margin:0 auto 40px;border:1px solid var(--wf-line);background:#fff;border-radius:8px;overflow:hidden}
+    .page > .title{background:#f0f1f4;border-bottom:1px solid var(--wf-line);padding:8px 12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:11px;color:var(--wf-label)}
+    .pad{padding:var(--gap)}
+    .block{border:1.5px dashed var(--wf-line);background:var(--wf-box);border-radius:6px;padding:16px;margin:var(--gap);display:flex;flex-direction:column;gap:6px;min-height:56px;justify-content:center}
+    .block .lbl{font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:11px;color:var(--wf-ink)}
+    .block .job{color:var(--wf-label)}
+    .row{display:flex;gap:var(--gap);margin:var(--gap)}
+    .row .block{flex:1;margin:0}
+    .tall{min-height:120px}
+    .taller{min-height:200px}
+    .shell{display:flex;gap:0}
+    .sidebar{width:200px;border-right:1px solid var(--wf-line);background:#f0f1f4}
+    .sidebar .block{border-style:solid;background:#fff}
+    .fill{flex:1}
+    .pill{display:inline-block;border:1px solid var(--wf-line);border-radius:999px;padding:2px 10px;background:#fff;color:var(--wf-label);font-size:11px}
+    @media (max-width:640px){ .row{flex-direction:column} .shell{flex-direction:column} .sidebar{width:auto;border-right:none;border-bottom:1px solid var(--wf-line)} }
+  </style>
+</head>
+<body>
+  <h1>TWP Blueprint — low-fidelity block map</h1>
+  <p class="sub">Grey boxes = agree structure + content first. Each block is labeled by its JOB, not its look. Client signs off on this before any design.</p>
+
+  <!-- ============ LANDING / MARKETING SKELETON ============ -->
+  <section class="page">
+    <div class="title">Landing page skeleton</div>
+    <div class="block"><span class="lbl">Header / Nav</span><span class="job">logo · 3–5 nav links · one primary action (Sign in / Get started)</span></div>
+    <div class="block tall"><span class="lbl">Hero — the HOOK</span><span class="job">headline = the outcome · subhead = who it's for · ONE primary CTA · hero image/screenshot</span></div>
+    <div class="block"><span class="lbl">Proof</span><span class="job">logos · OR one testimonial (name, role, result) · OR one hard number — right under the hero</span></div>
+    <div class="block"><span class="lbl">Problem</span><span class="job">name the pain / cost in time, money, frustration (so the solution matters)</span></div>
+    <div class="row">
+      <div class="block tall"><span class="lbl">Feature 1</span><span class="job">benefit as an outcome</span></div>
+      <div class="block tall"><span class="lbl">Feature 2</span><span class="job">benefit as an outcome</span></div>
+      <div class="block tall"><span class="lbl">Feature 3</span><span class="job">benefit as an outcome</span></div>
+    </div>
+    <div class="block"><span class="lbl">CTA (repeat)</span><span class="job">the SAME CTA as the hero — same text, same link</span></div>
+    <div class="block"><span class="lbl">Footer</span><span class="job">links · contact · socials · legal</span></div>
+  </section>
+
+  <!-- ============ APP SHELL SKELETON ============ -->
+  <section class="page">
+    <div class="title">App shell skeleton (dashboard / tool)</div>
+    <div class="block"><span class="lbl">Topbar</span><span class="job">brand · <span class="pill">Search ⌘K</span> · notifications · account</span></div>
+    <div class="shell">
+      <div class="sidebar">
+        <div class="block"><span class="lbl">Sidebar nav</span><span class="job">primary destinations (desktop). Mobile → bottom tabs.</span></div>
+        <div class="block"><span class="job">· Dashboard<br>· Reports<br>· Map<br>· Settings</span></div>
+      </div>
+      <div class="fill">
+        <div class="block"><span class="lbl">Page header</span><span class="job">title + ONE primary action</span></div>
+        <div class="row">
+          <div class="block"><span class="lbl">KPI (primary)</span><span class="job">big metric</span></div>
+          <div class="block"><span class="lbl">KPI</span></div>
+          <div class="block"><span class="lbl">KPI</span></div>
+          <div class="block"><span class="lbl">KPI</span></div>
+        </div>
+        <div class="block taller"><span class="lbl">Main chart / table</span><span class="job">the core data (ux-data-table) — tabular, right-aligned numbers</span></div>
+        <div class="row">
+          <div class="block tall"><span class="lbl">Secondary widget</span></div>
+          <div class="block tall"><span class="lbl">Secondary widget</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <p class="sub">Other skeletons the system knows: List+Detail (filters → table → detail drawer), Auth (centered card), Settings (section nav → grouped forms → danger zone last). Ask for whichever the project needs.</p>
+</body>
+</html>

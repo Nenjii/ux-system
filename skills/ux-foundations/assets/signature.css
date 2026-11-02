@@ -1,0 +1,122 @@
+/* ============================================================================
+   TWP — The Walking Paradox signature theme.
+   Light-first: black + white are the constant primary; ONE accent is swappable.
+   Plain CSS custom properties — works in React, Laravel/Blade, or static HTML.
+   Light is the default; a dark override follows. Load this file once, globally.
+   Swap --twp-accent per project; black/white/neutrals stay, so the system holds.
+   ============================================================================ */
+
+/* ---- FONTS: this file NAMES Inter + Geist Mono but can't load them alone. ---
+   Do ONE of these, or the signature falls back to system fonts:
+   (A) Best — self-host, or add a preconnect+link in your HTML <head>:
+       <link rel="preconnect" href="https://fonts.googleapis.com">
+       <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Geist+Mono&display=swap" rel="stylesheet">
+   (B) Quick — uncomment the import below (render-blocking; fine for prototypes):
+       @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Geist+Mono&display=swap');
+   (WordPress: register them via the Font Library / @font-face in theme.json.)
+   The system-ui fallbacks mean nothing breaks if a font is missing. ---------- */
+
+:root {
+  /* ---- Surfaces — LIGHT default. White/near-white; ~7% steps. --------------- */
+  --twp-canvas:     #FFFFFF;   /* page background — white (the primary) */
+  --twp-surface-1:  #FFFFFF;   /* cards/panels — same as canvas, separated by border */
+  --twp-surface-2:  #F4F5F7;   /* hover / selected row */
+  --twp-surface-3:  #FFFFFF;   /* floating (menu/popover) — uses --twp-shadow */
+
+  /* ---- Border (carries structure; a touch stronger in a b/w system) -------- */
+  --twp-border:        rgba(0,0,0,0.10);   /* 1px, everywhere */
+  --twp-border-strong: rgba(0,0,0,0.16);
+
+  /* ---- Text — near-black (the other primary); hierarchy via opacity -------- */
+  --twp-text-1:     #0A0A0A;                /* primary — reads black, softer than #000 */
+  --twp-text-2:     #5B616E;                /* secondary / labels */
+  --twp-text-3:     rgba(0,0,0,0.40);       /* disabled / hints */
+
+  /* ---- The ONE accent — swap this line per project; b/w stays constant ----- */
+  --twp-accent:     #2563EB;                /* The Walking Paradox blue */
+  --twp-accent-weak: rgba(37,99,235,0.10);  /* tints, selected-row fill */
+  --twp-accent-ink: #FFFFFF;                /* text/icon on an accent fill */
+
+  /* ---- Status (red is a budget — destruction/errors only) ------------------ */
+  --twp-danger:     #DC2626;
+  --twp-success:    #16A34A;
+  --twp-warning:    #D97706;
+
+  /* ---- Type --------------------------------------------------------------- */
+  --twp-font-ui:    "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --twp-font-mono:  "Geist Mono", "JetBrains Mono", ui-monospace, monospace;
+  --twp-text-size:  13px;     /* UI base; use ≥16px for long-form content */
+  --twp-row-h:      32px;
+  --twp-tracking:   -0.01em;
+  --twp-weight-reg: 400;
+  --twp-weight-med: 600;
+
+  /* ---- Space (4px grid) --------------------------------------------------- */
+  --twp-space-1: 4px;  --twp-space-2: 8px;  --twp-space-3: 12px;
+  --twp-space-4: 16px; --twp-space-5: 24px; --twp-space-6: 32px;
+  --twp-space-7: 40px; --twp-space-8: 64px;
+  --twp-icon:    16px;
+  --twp-tap:     44px;
+
+  /* ---- Radius (scale with element size; nested = outer − gap) ------------- */
+  --twp-r-1: 4px;  --twp-r-2: 8px;  --twp-r-3: 12px;  --twp-r-4: 16px;  --twp-r-5: 24px;
+
+  /* ---- Motion (snappy; no overshoot in productivity UI) ------------------- */
+  --twp-dur-fast:  80ms;
+  --twp-dur-base:  150ms;
+  --twp-dur-enter: 240ms;
+  --twp-dur-exit:  150ms;
+  --twp-ease:      cubic-bezier(0.2, 0, 0, 1);
+  --twp-ease-in:   cubic-bezier(0.4, 0, 1, 1);
+
+  /* ---- Elevation. LIGHT mode uses stacked soft shadows (blur ≈ 2× distance).
+         Dark mode (below) switches these off and separates by surface value. - */
+  --twp-shadow: 0 1px 2px rgba(16,24,40,0.06), 0 8px 24px rgba(16,24,40,0.08);
+  --twp-focus:  0 0 0 2px var(--twp-canvas), 0 0 0 4px var(--twp-accent); /* ≥3:1 */
+}
+
+/* ---- Dark mode: a different token set, not inverted colors ---------------- */
+:root[data-theme="dark"] {
+  --twp-canvas:     #0B0D10;   /* near-black, never #000 */
+  --twp-surface-1:  #13161B;
+  --twp-surface-2:  #1A1E25;
+  --twp-surface-3:  #22272F;
+  --twp-border:        rgba(255,255,255,0.08);
+  --twp-border-strong: rgba(255,255,255,0.14);
+  --twp-text-1:     #E8EAED;   /* off-white, never #FFF */
+  --twp-text-2:     #8A8F98;
+  --twp-text-3:     rgba(255,255,255,0.38);
+  --twp-accent:     #3B82F6;   /* a touch lighter so blue pops on dark */
+  --twp-accent-weak: rgba(59,130,246,0.16);
+  --twp-accent-ink: #FFFFFF;
+  --twp-danger:     #EF5350;
+  --twp-success:    #34D399;
+  --twp-warning:    #FBBF24;
+  --twp-shadow:     none;       /* depth from surface value + border, not shadow */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --twp-canvas:#0B0D10; --twp-surface-1:#13161B; --twp-surface-2:#1A1E25;
+    --twp-surface-3:#22272F; --twp-border:rgba(255,255,255,0.08);
+    --twp-border-strong:rgba(255,255,255,0.14); --twp-text-1:#E8EAED;
+    --twp-text-2:#8A8F98; --twp-text-3:rgba(255,255,255,0.38);
+    --twp-accent:#3B82F6; --twp-accent-weak:rgba(59,130,246,0.16); --twp-accent-ink:#FFFFFF;
+    --twp-danger:#EF5350; --twp-success:#34D399; --twp-warning:#FBBF24; --twp-shadow:none;
+  }
+}
+
+/* ---- A few base rules so the signature shows without any component CSS ---- */
+body {
+  background: var(--twp-canvas);
+  color: var(--twp-text-1);
+  font-family: var(--twp-font-ui);
+  font-size: var(--twp-text-size);
+  letter-spacing: var(--twp-tracking);
+  font-weight: var(--twp-weight-reg);
+}
+.twp-numeric { font-variant-numeric: tabular-nums; text-align: right; }
+:where(a, button, [role="button"]):focus-visible { outline: none; box-shadow: var(--twp-focus); }
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

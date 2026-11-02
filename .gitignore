@@ -1,0 +1,12 @@
+# build/test artifacts
+node_modules/
+twp-verify/
+nx-verify/
+*.zip
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
