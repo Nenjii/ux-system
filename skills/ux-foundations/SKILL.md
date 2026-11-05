@@ -68,6 +68,8 @@ defaults so the data, validation, and security are decided too. Detail lives in 
 | Security | secure by default (OWASP): authorize every action+object, hash passwords, encode output, secure headers, secrets out of the repo | `app-security` |
 | Usability | Nielsen heuristics; recognition over recall; undo over confirm; onboarding via empty states | `ux-usability` |
 | Content / admin | add a CMS only when non-devs edit content; Laravel→Filament/Statamic, Next→Payload, legacy/PostGIS→Directus | `app-cms` |
+| Cross-cutting concerns | encryption (TLS/argon2/at-rest), **idempotency keys on every state-change**, validation, audit logging, secrets never in repo, rate-limit + queue for throughput — non-negotiable | `app-security`, `app-data`, `app-guardrails`, `app-spec-kit` |
+| Complex / client feature | run **SDD**: a constitution (guardrails) + spec first, then plan→tasks→implement; quality gate before done | `app-spec-kit` |
 | Default stacks (you own) | React/Next+TS (+Zod), FastAPI (+Pydantic/SQLModel), or Laravel (+Eloquent); Postgres/PostGIS; Tailwind + the signature preset (CSS-first on Tailwind v4 — see the preset header) | — |
 | Platform builds (you don't own the stack) | WordPress → a signature plugin/child theme via theme.json (the Arthaus pattern); Shopify/Webflow/Ghost/Framer → full signature; Squarespace/Wix → partial via injected tokens | `platform-wordpress`, `platform-adapters` |
 

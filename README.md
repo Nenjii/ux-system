@@ -53,6 +53,7 @@ Rename the `--twp-` prefix and retune the values in one place to make the signat
 | **app-guardrails** | errors, edge cases, failure modes — boundaries, retries, idempotency, graceful degradation. |
 | **app-security** | secure by default (OWASP) — authz, injection/XSS/CSRF, secrets, headers, uploads, privacy. |
 | **app-cms** | content management — whether you need one, headless vs native, modeling, roles, draft/publish, media. |
+| **app-spec-kit** | Spec-Driven Development + guardrails — a constitution (encryption, idempotency, audit, secrets, throughput) + spec→plan→tasks→implement, for complex/client features. |
 
 **Platform builds (you don't own the stack)**
 | Skill | Fires on |
