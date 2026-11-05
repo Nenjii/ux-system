@@ -12,6 +12,25 @@ The tools and the pipeline behind any video: a product reel (`ux-showcase`), a p
 ## The pipeline
 **Source → Capture → Render scenes → Edit/encode → Audio → Captions → Output.**
 
+## Seamless one-command flow (ships `assets/produce.sh`)
+Rather than hand-running each step, `produce.sh` chains the back half of the pipeline into one
+command: optional **silence-cut** → **clean + normalize audio** (+ duck music) → **captions** →
+**re-aspect for the platform** → **final encode**. It calls `captions.sh` for the Whisper step.
+```bash
+./produce.sh talk.mp4                        # 16:9, soft .srt beside the file
+./produce.sh talk.mp4 --target reel --burn   # 9:16, captions burned in for social
+./produce.sh demo.mp4 --music bed.mp3 --cut  # duck music, auto-cut dead air first
+```
+Needs ffmpeg; `--cut` needs **auto-editor** (`pip install auto-editor`); captions need a Whisper
+engine. One raw recording in → one finished, captioned, correctly-sized video out.
+
+**Tools for editing workflows (pick by how much control you want):**
+- **auto-editor** — auto-cuts silence/dead air from talks and demos (the biggest time-saver). Used by `--cut`.
+- **ffmpeg** (via `produce.sh`) — the scripted, repeatable pipeline. Default.
+- **editly / Revideo / Remotion** — *programmatic*, templated edits in JSON/code when you reuse a format across videos.
+- **Shotcut / Kdenlive** — free GUI editors (MLT engine) for hand-editing; `melt` scripts the same engine.
+Default to `produce.sh` for a seminar/demo/reel; reach for a GUI only when a cut needs human judgment.
+
 ## Locked decisions (the algorithm)
 | Stage | Tool (default) | Notes |
 |---|---|---|
@@ -64,6 +83,7 @@ ffmpeg -i in.mp4 -vf "subtitles=captions.srt:force_style='FontName=Inter,FontSiz
 | Seminar recording | 16:9 1080p (or source) | screen + webcam (OBS); soft SRT + a proofread transcript |
 
 ## Checklist
+- [ ] Seamless path: `produce.sh` used for the back half (cut→audio→captions→aspect→encode), or each step run deliberately
 - [ ] Source footage is owned/licensed (yt-dlp used only within rights)
 - [ ] Captured at the target aspect; clean repeatable take (Playwright) or OBS for cam
 - [ ] Audio denoised + normalized to −14 LUFS; music ducked under voice
