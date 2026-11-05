@@ -65,7 +65,14 @@ ffmpeg -i music.mp3 -i voice.wav -filter_complex \
 
 ## Captions — Whisper (ships `assets/captions.sh`)
 Captions are not optional: ~85% of social video is watched muted, and they're an accessibility
-requirement for seminars. Pick the engine:
+requirement for seminars. **First decide the source:**
+- **Spoken-word** (talks, demos with narration, seminars) → **Whisper**, below.
+- **Type/music-driven film** (on-screen text, no voiceover) → **build the SRT from the script**, not
+  Whisper — there's no speech to transcribe, and script-sourced cues are exact and preserve names,
+  acronyms, and bilingual lines (e.g. Tagalog + English) that Whisper mangles. Time the cues to the
+  script's section timecodes.
+
+For spoken-word, pick the engine:
 - **whisper.cpp** — Mac/Apple Silicon default (Metal, ~10× realtime, no Python). Your MacBook Air's best option.
 - **faster-whisper** — fastest on an NVIDIA GPU; Python; segment-level captions.
 - **WhisperX** — adds **word-level timestamps** (sub-100ms) and speaker labels — use for tight/karaoke captions or multi-speaker seminars.
