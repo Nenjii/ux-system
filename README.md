@@ -43,6 +43,7 @@ Rename the `--twp-` prefix and retune the values in one place to make the signat
 | **ux-web-motion-expressive** | bold page motion for client/marketing sites — animated backgrounds, parallax, scroll-scrubbed, WebGL/3D. |
 | **ux-motion-reel** | a 9:16 pattern explainer (teach a UX concept). |
 | **ux-showcase** | promote a finished product — reel + hackathon pitch (Hyperframes/Remotion/ffmpeg). |
+| **av-production** | the audio+video toolchain — yt-dlp sourcing, capture, ffmpeg edit/encode, audio cleanup, Whisper captions (ships captions.sh). |
 
 **Engineering tier**
 | Skill | Fires on |

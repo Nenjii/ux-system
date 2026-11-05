@@ -20,6 +20,10 @@ the real app, not placeholders.
 Default to **Hyperframes** for a quick highlight reel; reach for Remotion when you'll reuse a
 templated video system across releases. ffmpeg is the glue under both (audio, GIF, compression).
 
+For the full toolchain — sourcing (yt-dlp), capture, audio cleanup/loudness/voiceover, and
+**captions** (Whisper → SRT, burn-in) — load **`av-production`**. Always caption a reel: most
+social video plays muted.
+
 ## Highlight reel — structure (45–90s)
 1. **Hook (0–3s):** the outcome in one line over a clean product shot ("Track every RDE document — geotagged, in seconds").
 2. **Problem (3–10s):** the pain, fast — the old way (spreadsheets, lost paper).
