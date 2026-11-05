@@ -24,12 +24,36 @@ For the full toolchain — sourcing (yt-dlp), capture, audio cleanup/loudness/vo
 **captions** (Whisper → SRT, burn-in) — load **`av-production`**. Always caption a reel: most
 social video plays muted.
 
-## Highlight reel — structure (45–90s)
-1. **Hook (0–3s):** the outcome in one line over a clean product shot ("Track every RDE document — geotagged, in seconds").
-2. **Problem (3–10s):** the pain, fast — the old way (spreadsheets, lost paper).
-3. **Demo (10–60s):** the real app in motion. Screen-capture the live platform (record at target aspect), then annotate in the signature: numbered pins, callout lines, the accent on the thing that matters, a cursor that moves with intent. Morph between screens, don't hard-cut.
-4. **Proof (60–75s):** one real metric or a quote with a name + result.
-5. **Close (75–90s):** logo, one-line value prop, the URL / CTA.
+## The Showcase Arc — the default story framework (45–90s)
+The locked default, your six beats refined and timed. Each beat has a **job** and ends by opening
+a small loop the next beat pays off — that's what holds attention. Plan it in `assets/storyboard.md`
+first, then shoot and assemble with `av-production` (`produce.sh`).
+
+| # | Beat | Job | Time | Technique |
+|---|---|---|---|---|
+| 1 | **Hook** | stop the scroll — the outcome or a bold claim, on a clean product shot | 0–3s | lead with the end result or a provocative line; no logo-first intro |
+| 2 | **Core problem + reveal** | name the pain, then reveal your thing as the answer | 3–12s | agitate the real cost (lost paper, hours), then cut to the product as the turn |
+| 3 | **How it works** | show the real app doing the job, in 2–3 clear steps | 12–55s | screen-capture live, annotate in the signature (pins, callouts, accent on what matters, intentful cursor); morph between screens, don't hard-cut; keep each step one idea |
+| 4 | **The mind-blowing result** | the payoff — the "whoa" moment | 55–72s | one real metric, a before/after, or the finished output; let it land (a 1s hold) |
+| 5 | **Outro** | who it's for + the one line to remember | 72–82s | restate the value in a sentence; signature title card |
+| 6 | **Call to action** | one clear next step | 82–90s | one CTA only (try it / link / contact) — never three |
+
+**Retention rules (why videos hold or lose people):**
+- **First 3 seconds decide everything** — open on the result or the boldest claim, not a slow intro.
+- **Open loops:** end each beat with a question the next answers ("but how?" → How it works).
+- **One idea per beat**, one primary thing on screen; cut anything that doesn't move the story.
+- **Pattern interrupts** every ~5–7s (a cut, a zoom, a new annotation) so attention resets.
+- **Muted-legible:** captions + on-screen text carry it; assume no sound (av-production captions).
+- **Re-hook at the midpoint** for longer cuts — a second "wait, it also…" beat.
+
+**Better/alternative frameworks — pick by goal** (the Arc is the default; swap when the goal differs):
+- **PAS** (Problem → Agitate → Solution) — simplest, great for a pain-driven product. The Arc is PAS with a bigger payoff beat.
+- **BAB** (Before → After → Bridge) — show the grim before, the better after, then how you bridge. Strong for transformations.
+- **AIDA** (Attention → Interest → Desire → Action) — marketing funnel framing for ads.
+- **StoryBrand** (customer is the hero, you're the **guide**) — best for brand/pitch films: frame the *client* as the hero with a problem, your product as the guide that gives them the win. Reframe the Arc's beats so the user, not the product, is the protagonist.
+- **Hook–Retain–Reward** (short-form/retention) — for reels/TikTok: a 1–2s hook, constant small payoffs, a final reward + CTA; heavier pattern interrupts, under 30s.
+Default to the **Showcase Arc** for a product demo/launch; use **StoryBrand** when selling the vision (pitch), **Hook–Retain–Reward** for social shorts.
+
 Format: **16:9 1920×1080** for a pitch screen / YouTube; **9:16 1080×1920** for social (reuse the ux-motion-reel frame anatomy). Signature look: near-black canvas, one accent, bold geometric headlines, mono for metrics. Muted-legible — assume it plays without sound in the room.
 
 ## Hackathon / startup pitch — deck skeleton

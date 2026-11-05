@@ -10,7 +10,9 @@ The tools and the pipeline behind any video: a product reel (`ux-showcase`), a p
 `ux-showcase` is the *what/why* (structure). All of it is free/open and runs locally.
 
 ## The pipeline
-**Source → Capture → Render scenes → Edit/encode → Audio → Captions → Output.**
+**Story → Source → Capture → Render scenes → Edit/encode → Audio → Captions → Output.**
+Plan the **story first** — the beats (the Showcase Arc) in `ux-showcase/assets/storyboard.md` — then
+capture to match. A good edit can't save a video with no narrative; the beats come before the tools.
 
 ## Seamless one-command flow (ships `assets/produce.sh`)
 Rather than hand-running each step, `produce.sh` chains the back half of the pipeline into one
