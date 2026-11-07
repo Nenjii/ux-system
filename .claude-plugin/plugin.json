@@ -1,6 +1,6 @@
 {
   "name": "ux-system",
-  "version": "3.9.0",
+  "version": "3.10.0",
   "description": "A signature system for building secure, usable apps and sites end to end \u2014 not just a look. One house style as real code (tokens + Tailwind preset + WordPress theme.json) and a locked decision engine spanning design AND engineering (validation, database, errors/edge-cases, security, CMS), across a Design \u2192 Build \u2192 Harden \u2192 Verify \u2192 Serve \u2192 Showcase lifecycle. UI tier (foundations, components, usability, style directions incl. morphisms, forms, overlays, data tables, feedback, landing pages, maps, web-motion, showcase) + engineering tier (validation, data, guardrails, security/OWASP, cms) + platform tier to carry the signature onto WordPress, Shopify, Webflow and more. Commands: /ux-new, /ux-audit, /ux-restyle, /app-check, /ux-verify, /ux-ship, /ux-showcase.",
   "author": {
     "name": "Nenji (Nino Filipen Duque)",

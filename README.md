@@ -38,6 +38,7 @@ Rename the `--twp-` prefix and retune the values in one place to make the signat
 | **ux-overlays** | modals, bottom sheets, tooltips, command palette, tabs. |
 | **ux-feedback** | loading, skeletons, optimistic UI, autosave, toasts, undo, destructive actions. |
 | **ux-landing-page** | hero, the 5-section skeleton, cards, de-AI tells, microcopy. |
+| **ux-portfolio** | portfolio sites — work-as-hero, selected-work grid, case-study pages, hire-me CTA, image perf (ships a case-study/intake template). |
 | **ux-maps** | maps & GeoJSON — markers, clusters, choropleth, geotag picker (ships a MapLibre dark style). |
 | **ux-web-motion** | page motion in the signature (restrained) — scroll reveals, hero/section entrances, route transitions. |
 | **ux-web-motion-expressive** | bold page motion for client/marketing sites — animated backgrounds, parallax, scroll-scrubbed, WebGL/3D. |
