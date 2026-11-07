@@ -69,7 +69,24 @@ Rename the `--twp-` prefix and retune the values in one place to make the signat
 | **ux-serve** | detect the stack, build, preview, deploy to the DESIGN.md target. |
 
 ## Commands
-`/ux-new` (scaffold DESIGN.md + tokens) · `/ux-audit` · `/ux-restyle` · `/app-check` (harden: validation + guardrails + security) · `/ux-verify` · `/ux-ship` · `/ux-showcase`.
+`/ux-new` (scaffold DESIGN.md + tokens) · `/ux-blueprint` · `/ux-audit` · `/ux-restyle` · `/spec-new` (SDD) · `/app-check` (harden: validation + guardrails + security) · `/ux-verify` · `/ux-ship` · `/ux-showcase` · `/av-captions` · `/av-produce`.
+
+## Agents & the token strategy
+Match the model to the task and keep noisy work out of the main thread. Each agent runs in its own
+context, so its screenshots, grep dumps, and search results **don't** cost main-thread tokens —
+only its short report returns. Delegate with the Task/Agent tool.
+
+| Agent | Model | Delegate when | Why it saves tokens |
+|---|---|---|---|
+| **twp-architect** | opus | a complex/client feature needs real planning — blueprint, spec, constitution, tasks | hard reasoning, done once, up front |
+| **twp-builder** | sonnet | implementing a screen/component/feature from the locked decisions | the workhorse; the bulk of the work |
+| **twp-verifier** | sonnet (haiku-able) | checking a build — render + axe + signature eye-checks | screenshots + axe output stay in its context |
+| **twp-security-auditor** | opus | a security / `app-check` pass over a repo | many greps stay isolated; only findings return |
+| **twp-researcher** | sonnet (haiku-able) | any fan-out search or "what's the best X right now" | search/page dumps stay out of the main thread |
+
+Rule of thumb: **Haiku** for mechanical/high-volume (run-and-summarize, single-fact lookup),
+**Sonnet** for building and most review, **Opus** only for architecture and deep security reasoning.
+The main thread orchestrates and stays lean; the subagents do the heavy, noisy work.
 
 ## A typical run
 ```
