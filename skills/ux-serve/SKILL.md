@@ -6,7 +6,10 @@ description: Build and ship the finished UI — detect the stack, produce a prod
 # Serve (ship it)
 
 The last phase. Verify first (`ux-verify`) — never ship a build that hasn't been rendered and
-a11y-checked. Then build, preview, and deploy to the target recorded in `DESIGN.md`.
+a11y-checked (and perf-budgeted where it matters). Then build, preview, and deploy to the target
+recorded in `DESIGN.md`. Before a feature counts as shipped, it must also be **watchable and
+revertible** (`app-observability`): error tracking live, and a tested rollback recorded in
+`DESIGN.md`.
 
 ## 1. Detect the stack (don't assume)
 Read `DESIGN.md`'s stack line, and confirm from the repo:
@@ -44,14 +47,20 @@ the deployed URL.
 If a deploy step needs a login, a secret, or a billing-gated action, stop and ask the user to do
 that part — then continue.
 
-## 5. Record it
+## 5. Confirm it's watchable + revertible (`app-observability`)
+Before calling it shipped: error tracking is live (client + server), and the **rollback runbook in
+`DESIGN.md` is filled and tested** (revert command + verify-after). For a risky change, prefer a
+canary/staged rollout. A deploy you can't watch or undo isn't done.
+
+## 6. Record it
 Append to `DESIGN.md`'s decisions log: what shipped, where, and the date. That is the project's
 memory for next session.
 
 ## Checklist
-- [ ] ux-verify passed (no serious/critical a11y; signature eye-checks clean)
+- [ ] ux-verify passed (no serious/critical a11y; signature eye-checks clean; perf budget met where it matters)
 - [ ] Stack detected from repo, not assumed
 - [ ] Production build succeeds; signature.css present; Tailwind content globs cover all templates
 - [ ] Previewed the production build and re-verified
 - [ ] Deployed to the DESIGN.md target via its CLI; user handled auth/secrets
+- [ ] Error tracking live + rollback runbook filled and tested (app-observability)
 - [ ] Deployed URL + date appended to DESIGN.md

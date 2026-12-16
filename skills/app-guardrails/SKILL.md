@@ -1,6 +1,6 @@
 ---
 name: app-guardrails
-description: Handle errors, edge cases, and failure modes so nothing breaks ugly — every state covered, error boundaries, retries and timeouts, idempotency, rate limits, graceful degradation, and friendly errors that never leak internals. Use when wiring up error handling, catching edge cases, hardening a flow against failure, handling offline/empty/partial states, or reviewing what happens when something goes wrong. The "traps/guardrails" layer. Pairs with ux-feedback (the on-screen states) and app-security.
+description: Handle errors, edge cases, and failure modes so nothing breaks ugly — every state covered, error boundaries, retries and timeouts, idempotency, rate limits, graceful degradation, and friendly errors that never leak internals. Use when wiring up error handling, catching edge cases, hardening a flow against failure, handling offline/empty/partial states, or reviewing what happens when something goes wrong. The "traps/guardrails" layer. Pairs with ux-feedback (the on-screen states), ux-offline (the offline capability), app-observability (the prod watch), and app-security.
 ---
 
 # Guardrails — errors, edge cases & failure modes
@@ -8,7 +8,9 @@ description: Handle errors, edge cases, and failure modes so nothing breaks ugly
 `ux-feedback` designs how the empty/loading/error states *look*; this skill decides what the
 system *does* when things go wrong, so a failure degrades gracefully instead of white-screening
 or leaking internals. Assume every external call can fail, every input can be hostile, every
-number can be zero or huge.
+number can be zero or huge. This layer owns **OWASP A10:2025 — Mishandling of Exceptional
+Conditions** (the new 2025 category): the signature fails safe, never leaks internals, and always
+leaves a recovery path.
 
 ## Locked decisions (the algorithm)
 | Fork | Choice |
@@ -22,7 +24,7 @@ number can be zero or huge.
 | User-facing errors | friendly message **+ an error id**; the detail (stack, SQL, internals) is logged server-side, never shown |
 | Boundary values | handle empty / zero / negative / huge / duplicate / unicode / whitespace explicitly |
 | Non-critical dependency down | **degrade gracefully** — the page still works without the optional piece |
-| Observability | structured logs with context (who/what/when/error id), monitoring, alerts on error-rate spikes |
+| Observability | structured logs with context (who/what/when/error id); the production watch — monitoring, RUM, SLOs, alerts, rollback — is owned by **`app-observability`** |
 
 ## Patterns
 - **Error boundary + fallback UI:** wrap routes/sections; show the signature error state (ux-feedback) with a retry and a way back. Log the error with an id you also show the user ("Error ref: 7F3A").

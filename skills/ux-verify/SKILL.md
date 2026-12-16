@@ -24,6 +24,25 @@ It writes full-page screenshots to `./twp-verify/` at **390 / 768 / 1280px** (th
 rule sits between the first two) and prints every WCAG 2.1 A/AA violation. It **exits non-zero
 on serious/critical issues**, so you can wire it into a build gate or pre-deploy step.
 
+## Performance budget (optional gate)
+A second script, `assets/perf.mjs`, checks the signature performance budget on a live page.
+It reuses the **same Playwright** as `verify.mjs` — no extra dependency — and is a *separate*
+gate, so it never affects the a11y pass. Run it when performance matters (it's additive, not
+required):
+```bash
+node twp/perf.mjs http://localhost:3000 / /pricing       # mobile, mid-tier throttle (default)
+TWP_THROTTLE=0 node twp/perf.mjs http://localhost:3000 /  # measure without throttling
+TWP_DESKTOP=1  node twp/perf.mjs http://localhost:3000 /  # desktop profile
+```
+It measures and gates on the lab-observable Core Web Vitals and exits non-zero if a hard budget
+is blown:
+- **LCP < 2.5s · CLS < 0.1 · TBT < 200ms** (TBT is the lab proxy for INP — INP is a *field*
+  metric, validated live in prod via RUM, see `app-observability`).
+- Initial **JS ≤ 170KB** is reported as an advisory warning, not a blocker.
+
+Treat a blown budget like a serious a11y finding: fix before ship. INP, real LCP, and CLS on
+actual devices are watched in production, not here.
+
 ## Then review (what the script can't see)
 Open the screenshots and run the eye checks the automated pass misses — these are signature
 rules, not generic a11y:
@@ -46,5 +65,6 @@ Finish with a one-line verdict: ship / fix-then-ship / blocked.
 ## Checklist
 - [ ] Rendered and screenshotted at 390 / 768 / 1280
 - [ ] axe-core pass run; serious/critical = block
+- [ ] Performance budget (`perf.mjs`) run when perf matters; LCP/CLS/TBT within budget
 - [ ] Signature eye-checks done on the screenshots (accent, depth, hierarchy, mobile)
 - [ ] Findings reported as severity + location + fix + verdict

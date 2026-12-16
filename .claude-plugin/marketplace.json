@@ -1,0 +1,15 @@
+{
+  "name": "twp",
+  "description": "The Walking Paradox — Nenji's signature plugin marketplace.",
+  "owner": {
+    "name": "Nenji (Nino Filipen Duque)",
+    "email": "oninpoh@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "ux-system",
+      "source": "./",
+      "description": "Signature system for building secure, usable apps, sites, and event videos end to end — one house style as real code (tokens + Tailwind preset + WordPress theme.json), a locked decision engine across design + engineering, and skills spanning UI, platforms, and video (CapCut/Resolve/Remotion)."
+    }
+  ]
+}

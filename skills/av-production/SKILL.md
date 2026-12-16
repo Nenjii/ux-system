@@ -1,6 +1,6 @@
 ---
 name: av-production
-description: The audio + video production toolchain behind reels, demos, seminars, and pitch videos — sourcing (yt-dlp), screen/mic capture (Playwright, OBS), scene rendering (Remotion, Hyperframes), editing/encoding (ffmpeg), audio cleanup/loudness/voiceover, and captions/subtitles (Whisper → SRT/VTT, burn-in). Use when editing or producing any video or audio, generating captions/transcripts, recording a seminar or demo, cleaning up audio, or downloading source footage. The toolchain ux-showcase and ux-motion-reel call into. Ships a captions.sh helper.
+description: The audio + video production toolchain behind reels, demos, seminars, and pitch videos — sourcing (yt-dlp), screen/mic capture (Playwright, OBS), scene rendering (Remotion, Hyperframes), editing/encoding (ffmpeg), audio cleanup/loudness/voiceover, and captions/subtitles (Whisper → SRT/VTT, burn-in). Use when editing or producing any video or audio, generating captions/transcripts, recording a seminar or demo, cleaning up audio, or downloading source footage. The toolchain ux-showcase and ux-motion-reel call into; for an editable, layered project you keep editing in a localhost editor, use av-editor. Ships a captions.sh helper.
 ---
 
 # AV production — the video + audio toolchain

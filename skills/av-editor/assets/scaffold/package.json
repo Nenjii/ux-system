@@ -1,0 +1,28 @@
+{
+  "name": "twp-video",
+  "version": "1.0.0",
+  "description": "TWP signature editable video project (Remotion). Open the editor with `npm run studio`.",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render MainVideo out/video.mp4",
+    "render:reel": "remotion render MainVideo out/reel.mp4 --height=1920 --width=1080",
+    "render:square": "remotion render MainVideo out/square.mp4 --height=1080 --width=1080",
+    "still": "remotion still MainVideo out/thumb.png --frame=30",
+    "upgrade": "remotion upgrade"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.489",
+    "@remotion/google-fonts": "4.0.489",
+    "@remotion/media-utils": "4.0.489",
+    "@remotion/transitions": "4.0.489",
+    "@remotion/zod-types": "4.0.489",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "remotion": "4.0.489",
+    "zod": "3.23.8"
+  },
+  "devDependencies": {
+    "@types/react": "19.0.0",
+    "typescript": "5.4.5"
+  }
+}

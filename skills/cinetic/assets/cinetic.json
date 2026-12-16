@@ -1,0 +1,38 @@
+{
+  "name": "cinetic",
+  "description": "The signature cinematic event look — a cine + kinetic recipe the editors apply so weddings/birthdays/cinematic cuts read the same whichever tool finishes them.",
+  "look": {
+    "aspect": "2.39:1",
+    "letterbox": true,
+    "fps_feel": 24,
+    "shutter": "180° (natural motion blur; avoid over-sharp 1/500 unless intentional)",
+    "grade": {
+      "contrast": 1.08,
+      "saturation": 0.92,
+      "black_lift": 0.02,
+      "palette": "warm skin, cool shadows (restrained teal-orange, not pushed)",
+      "lut": "optional — drop a .cube in Resolve; the ffmpeg quick-look fakes it with eq+curves"
+    },
+    "grain": 0.04,
+    "vignette": 0.12
+  },
+  "motion": {
+    "cuts_on": "downbeats (beat_markers.py)",
+    "impacts_on": "energy peaks (music_energy.py → ramps[])",
+    "speed_ramps": "ramp into/out of each peak; 100% → 40-50% → 100%",
+    "slowmo": "key emotional beats 40-50% (first kiss, candle blow, the look)",
+    "hold": "let a few shots breathe — not every beat needs a cut"
+  },
+  "audio": {
+    "music_lead": true,
+    "dialogue_duck_db": -12,
+    "ambient_bed": true,
+    "vows_speech": "duck music hard (-18) under vows/speeches, let the words carry"
+  },
+  "titles": {
+    "obb": "names + date, minimal serif, slow fade + gentle push-in (~1.2s)",
+    "cbb": "date / handle / 'shot by' — quiet, matches OBB",
+    "lower_thirds": "sparse; only when a name genuinely helps"
+  },
+  "pairs_with": ["resolve-editor", "capcut-handoff", "av-editor", "music_energy.py", "ux-craft"]
+}

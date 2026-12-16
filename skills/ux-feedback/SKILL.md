@@ -1,6 +1,6 @@
 ---
 name: ux-feedback
-description: Build or audit system feedback — loading states, skeletons, optimistic UI, autosave, toasts/notifications, undo, and destructive-action safeguards. Use when adding loading or saving indicators, toasts, progress, undo, delete/confirm flows, or any "did it work?" feedback. Pairs with ux-foundations for tokens and motion.
+description: Build or audit system feedback — loading states, skeletons, optimistic UI, autosave, toasts/notifications, undo, and destructive-action safeguards. Use when adding loading or saving indicators, toasts, progress, undo, delete/confirm flows, or any "did it work?" feedback. Pairs with ux-foundations for tokens and motion, ux-realtime for live-updating data, and ux-offline for the offline write queue + PWA.
 ---
 
 # Feedback, loading & safe actions
@@ -14,7 +14,7 @@ Load `ux-foundations` for tokens and motion. The guiding number is the **Doherty
 - **Skeleton** when you know the content's shape and the wait > ~300ms — match real dimensions, animate the shimmer, keep under ~2s. A skeleton that jumps layout on load is worse than a spinner.
 - **Spinner** for short (<~3s) unknown-duration waits (a button save, small fetch). Never a full-page spinner (reads as frozen).
 - **Progress bar** for >~3s known-percentage waits (uploads/installs/exports), paired with time remaining / speed.
-- **Optimistic UI** for reversible actions (like/save/bookmark): update instantly, reconcile in the background, roll back only on failure.
+- **Optimistic UI** for reversible actions (like/save/bookmark): update instantly, reconcile in the background, roll back only on failure. (For data that streams in live, `ux-realtime` owns the reconcile-on-echo.)
 - **Busy ≠ disabled:** a busy button keeps focus, shows an in-place spinner, announces progress.
 - **One tap, one charge:** disable on first tap, spinner in place, idempotency key, resolve to check/error, re-enable on response.
 - Don't mix spinners and skeletons in the same view.
@@ -22,7 +22,7 @@ Load `ux-foundations` for tokens and motion. The guiding number is the **Doherty
 ## Autosave
 - **Debounce ~800ms** of silence → one clean write; never per keystroke.
 - Status is a **state machine**: typing → saving → saved → offline → error. Never show "Saved" when the write never landed.
-- Offline → **queue edits locally** with a pending badge; drain oldest-first on reconnect.
+- Offline → **queue edits locally** with a pending badge; drain oldest-first on reconnect. (When offline is a core requirement — PWA/service worker — `ux-offline` owns the durable queue + sync.)
 - Concurrent edits (two tabs): **merge or warn**, never silent last-write-wins.
 - Guard the exit with a `beforeunload` prompt on unsaved work.
 

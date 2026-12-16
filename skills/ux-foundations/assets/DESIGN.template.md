@@ -14,7 +14,7 @@ session and every screen is built from it. Fill the Design Read once; it rarely 
 
 ## Signature
 - Base theme: **TWP** (twp/signature.css + twp/tailwind.preset.js). Light default.
-- Style direction: `default`  — or: minimalist · editorial · high-end/luxe · brutalist · playful · technical
+- Style direction: `default`  — or any from `ux-style-directions`: minimalist · editorial · high-end/luxe · brutalist · neo-brutalist · playful · technical · a morphism (glass/neumorphism/clay/aurora/skeuomorphic/flat/bento)
 - Token overrides (only what differs from the signature):
   - `--twp-accent:` <hex, if this client needs its own>
   - `--twp-font-ui:` <if not Inter>
@@ -35,6 +35,23 @@ Record only project-specific exceptions; the defaults live in ux-foundations §A
 - Components: <shadcn+Radix / hand-built from twp tokens / WP blocks+patterns / platform-native>
 - Signature delivery (platform builds): <WP signature plugin + child theme / Liquid theme / Webflow custom code + variables / platform custom CSS>
 - Deploy / install: <Vercel / Netlify / static host / VPS  —or—  theme-or-plugin zip installed on the platform>
+
+## Runtime & operations (the v3.13 decisions — record the choice per project)
+Defaults live in ux-foundations §Algorithm; note only what this project picks.
+| Fork | Choice for this project |
+|---|---|
+| Rendering strategy (per route) | <SSG / SSR / ISR / CSR / RSC — e.g. marketing=SSG, app=CSR> |
+| Client state | server=TanStack Query · UI=<Zustand / Context> |
+| Realtime (if any) | <none / polling / SSE / WebSocket>  → `ux-realtime` |
+| Offline / PWA | <no / yes: app-shell + offline queue>  → `ux-offline` |
+| Performance budget | LCP<2.5s · CLS<0.1 · TBT<200ms · JS≤170KB (override only with a reason) → `ux-verify` `perf.mjs` |
+| Error tracking | <Sentry DSN / GlitchTip / none-yet>  → `app-observability` |
+| SLOs | <e.g. 99.9% up · p95 API <400ms · error <1%> |
+
+### Rollback runbook (filled from app-observability)
+- Revert command: `<platform redeploy of previous SHA / git revert + deploy>`
+- Verify-after: `<health check + smoke test URL>`
+- Migrations: backward-compatible (expand → migrate → contract) so code can revert without data loss.
 
 ## Decisions log (append as you make calls)
 - <date> — chose X over Y because …

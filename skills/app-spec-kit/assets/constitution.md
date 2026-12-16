@@ -44,7 +44,11 @@ exception is logged in the Decisions section with a reason.
 - Error boundaries / global handlers with a recovery path; no white screen, no raw stack trace to users.
 
 ## Article X — Quality gate (done means verified)
-- Before merge/ship: `ux-verify` (render + a11y) passes, and `app-check` (validation + guardrails + security) passes. A feature isn't done until the spec's acceptance criteria are met and both gates are green.
+- Before merge/ship: `code-review` (diff review vs this constitution), `ux-verify` (render + a11y + **performance budget**: LCP < 2.5s, CLS < 0.1, TBT < 200ms), and `app-check` (validation + guardrails + security) all pass. A feature isn't done until the spec's acceptance criteria are met and the gates are green.
+
+## Article XI — Observable & reversible (done means watchable)
+- Before a feature is called shipped it must be **watchable and revertible**: error tracking live on client + server, structured logs with the user-facing error id (never secrets/PII), and real-user monitoring (RUM) reporting LCP/INP/CLS.
+- At least one SLO is defined with an alert on symptom/burn (not per-error noise), and a **rollback is documented and tested**; DB migrations are backward-compatible so code can revert without data loss. (See `app-observability`.)
 
 ## Decisions (amendments & logged exceptions)
 - <date> — <article touched> — <what changed / exception granted> — <why>

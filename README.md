@@ -33,6 +33,7 @@ Rename the `--twp-` prefix and retune the values in one place to make the signat
 | **ux-components** | base kit — buttons, nav, cards, badges, avatars, breadcrumbs, pagination, accordions, icons. |
 | **ux-usability** | user-friendliness — Nielsen heuristics, onboarding, error recovery, keyboard, i18n. |
 | **ux-style-directions** | a different feel as token deltas: minimalist · editorial · high-end/luxe · brutalist · neo-brutalist · playful · technical · the morphisms (glass · neumorphism · clay · aurora · skeuomorphic · flat/material · bento). |
+| **ux-craft** | remove AI-slop tells, add human craft — the 12 animation principles applied to UI, a de-slop technique library (film grain, tinted neutrals, closure, labor illusion, origin-aware popups, optimistic updates…), and an unslop checklist. The deep version of de-AI tells. |
 | **ux-data-table** | tables, bulk actions, selection, filter chips, search. |
 | **ux-forms** | forms, field states, validation UX, date/OTP/file/password/dropdown. |
 | **ux-overlays** | modals, bottom sheets, tooltips, command palette, tabs. |
@@ -40,11 +41,19 @@ Rename the `--twp-` prefix and retune the values in one place to make the signat
 | **ux-landing-page** | hero, the 5-section skeleton, cards, de-AI tells, microcopy. |
 | **ux-portfolio** | portfolio sites — work-as-hero, selected-work grid, case-study pages, hire-me CTA, image perf (ships a case-study/intake template). |
 | **ux-maps** | maps & GeoJSON — markers, clusters, choropleth, geotag picker (ships a MapLibre dark style). |
+| **ux-realtime** | live data — polling vs SSE vs WebSocket, reconnect/backoff, optimistic + reconcile, presence. |
+| **ux-offline** | PWA & caching — service worker, app-shell/cache strategies, offline write queue + sync, install. |
 | **ux-web-motion** | page motion in the signature (restrained) — scroll reveals, hero/section entrances, route transitions. |
 | **ux-web-motion-expressive** | bold page motion for client/marketing sites — animated backgrounds, parallax, scroll-scrubbed, WebGL/3D. |
 | **ux-motion-reel** | a 9:16 pattern explainer (teach a UX concept). |
 | **ux-showcase** | promote a finished product — reel + hackathon pitch (Hyperframes/Remotion/ffmpeg). |
-| **av-production** | the audio+video toolchain — yt-dlp sourcing, capture, ffmpeg edit/encode, audio cleanup, Whisper captions (ships captions.sh). |
+| **av-editor** | an actual video editor on localhost — video as an editable Remotion project (timeline, layers, live preview). Opening/closing billboards, kinetic typography, motion tracking, background removal/matting, transitions, animated captions, audio-reactive. Ships a signature starter. |
+| **av-production** | the audio+video toolchain — yt-dlp sourcing, capture, ffmpeg edit/encode, audio cleanup, and a 3-lane transcriber: **Parakeet** (fast English, Apple Silicon), **Whisper** (Taglish/multilingual), **WhisperX** (word-pop captions + speaker diarization) — ships `captions.sh`. |
+| **resolve-editor** | Claude-assisted editing of **real event footage** (weddings, birthdays, cinematic, reels) in DaVinci Resolve — ingest, beat-sync markers (cut-to-music), rough assembly, OBB/CBB, captions, reframe, render. You make the creative cut; Claude drives the tedious 60% via Resolve's API. Ships a tested beat-marker tool + `music_energy.py` (downbeats + energy peaks → speed-ramp/impact points). |
+| **capcut-handoff** | prep + draft hand-off to CapCut for fast mobile/social finishing — organizes clips, captions, OBB/CBB titles, and lays down a CapCut draft (clips + billboards) you open and finish by hand. Ships a tested draft builder. |
+| **reanimate** | reverse-engineer an animation from almost any file type into an editable motion spec — recovers duration/fps/cuts + per-scene camera/subject motion from video/GIF, or parses Lottie/SVG/CSS directly. Rebuilds into Remotion, **Blender 3D**, CSS, Lottie, or a CapCut draft; ships bridge scripts to Blender and Remotion + a tested `reanimate.py`. |
+| **cinetic** | the signature **cinematic event look** (cine + kinetic) applied consistently across Resolve, CapCut, and Remotion — 2.39 letterbox, restrained teal-orange grade, grain, 24fps feel; cuts on downbeats, speed ramps on energy peaks, slow-mo on emotional beats; music-led audio; signature OBB/CBB. Ships `cinetic.json` (preset) + a tested `cinetic_grade.sh` (ffmpeg quick-look). |
+| **meeting-notes** | structured notes from a **Meet / Zoom / Teams** meeting **without** the platform captions — captures the meeting audio at the OS level, transcribes it via `captions.sh` (WhisperX diarization for who-said-what), and turns the transcript into TL;DR / decisions / action items / timeline. Works for any meeting app (records audio, not captions). Ships `record_meeting.sh` + a tested `notes_from_transcript.py`. Consent-first. |
 
 **Engineering tier**
 | Skill | Fires on |
@@ -54,7 +63,9 @@ Rename the `--twp-` prefix and retune the values in one place to make the signat
 | **app-guardrails** | errors, edge cases, failure modes — boundaries, retries, idempotency, graceful degradation. |
 | **app-security** | secure by default (OWASP) — authz, injection/XSS/CSRF, secrets, headers, uploads, privacy. |
 | **app-cms** | content management — whether you need one, headless vs native, modeling, roles, draft/publish, media. |
+| **code-review** | AI PR/diff review (CodeRabbit-style) against your constitution + signature; ships a GitHub Action. |
 | **app-spec-kit** | Spec-Driven Development + guardrails — a constitution (encryption, idempotency, audit, secrets, throughput) + spec→plan→tasks→implement, for complex/client features. |
+| **app-observability** | production watch — error tracking (Sentry), structured logs, RUM (real LCP/INP/CLS), SLOs + alerts, a tested rollback. Closes the loop with ux-verify. |
 
 **Platform builds (you don't own the stack)**
 | Skill | Fires on |
@@ -65,28 +76,36 @@ Rename the `--twp-` prefix and retune the values in one place to make the signat
 **Verify & ship**
 | Skill | Fires on |
 |---|---|
-| **ux-verify** | render at breakpoints + axe-core a11y + signature eye-checks (ships `verify.mjs`). |
+| **ux-verify** | render at breakpoints + axe-core a11y + signature eye-checks + an optional Core Web Vitals performance budget (ships `verify.mjs` + `perf.mjs`). |
 | **ux-serve** | detect the stack, build, preview, deploy to the DESIGN.md target. |
 
 ## Commands
-`/ux-new` (scaffold DESIGN.md + tokens) · `/ux-blueprint` · `/ux-audit` · `/ux-restyle` · `/spec-new` (SDD) · `/app-check` (harden: validation + guardrails + security) · `/ux-verify` · `/ux-ship` · `/ux-showcase` · `/av-captions` · `/av-produce`.
+`/ux-new` (scaffold DESIGN.md + tokens) · `/ux-blueprint` · `/ux-audit` · `/ux-restyle` · `/ux-craft` (unslop / polish) · `/spec-new` (SDD) · `/app-check` (harden: validation + guardrails + security) · `/review` (AI code review) · `/ux-verify` · `/ux-perf` (Core Web Vitals budget) · `/ux-ship` · `/ux-showcase` · `/av-editor` (editable video project) · `/resolve-editor` (real footage in DaVinci Resolve) · `/capcut-handoff` · `/av-captions` · `/av-produce` · `/motionmaxx` (push the motion hard — ux-craft + av-editor) · `/vision-quest` (run the Marvel-AI agent hive on a goal).
 
-## Agents & the token strategy
-Match the model to the task and keep noisy work out of the main thread. Each agent runs in its own
-context, so its screenshots, grep dumps, and search results **don't** cost main-thread tokens —
-only its short report returns. Delegate with the Task/Agent tool.
+## Vision Quest — the Marvel-AI agent hive & token strategy
+A coordinated team modeled on the **Munder Difflin** harness (a GOD orchestrator, per-agent memory,
+mailboxes, a shared blackboard, single-writer-per-file) and themed as Marvel AIs. **Vision** runs the
+floor; the specialists do the work. Each agent runs in its own context, so its screenshots, grep dumps,
+and search results **don't** cost main-thread tokens — only its short report returns. Live in `agents/`;
+orchestrated by the `vision-quest` skill / `/vision-quest`.
 
-| Agent | Model | Delegate when | Why it saves tokens |
-|---|---|---|---|
-| **twp-architect** | opus | a complex/client feature needs real planning — blueprint, spec, constitution, tasks | hard reasoning, done once, up front |
-| **twp-builder** | sonnet | implementing a screen/component/feature from the locked decisions | the workhorse; the bulk of the work |
-| **twp-verifier** | sonnet (haiku-able) | checking a build — render + axe + signature eye-checks | screenshots + axe output stay in its context |
-| **twp-security-auditor** | opus | a security / `app-check` pass over a repo | many greps stay isolated; only findings return |
-| **twp-researcher** | sonnet (haiku-able) | any fan-out search or "what's the best X right now" | search/page dumps stay out of the main thread |
+| Agent | Role | Model | Delegate when | Why it saves tokens |
+|---|---|---|---|---|
+| **Vision** | orchestrator | opus | running a whole multi-step goal — decompose, assign, reconcile, gate | the conductor; keeps one coherent picture of state |
+| **J.A.R.V.I.S.** | architect | opus | a complex/client feature needs real planning — blueprint, spec, constitution, tasks | hard reasoning, done once, up front |
+| **F.R.I.D.A.Y.** | builder | sonnet | implementing a screen/component/feature/edit from the locked decisions | the workhorse; the bulk of the work |
+| **E.D.I.T.H.** | verifier | sonnet (haiku-able) | checking a build — render + axe + signature eye-checks | screenshots + axe output stay in its context |
+| **Ultron** | security | opus | a security / `app-check` pass over a repo | many greps stay isolated; only findings return |
+| **Karen** | researcher | sonnet (haiku-able) | any fan-out search or "what's the best X right now" | search/page dumps stay out of the main thread |
+| **Baymax** | reviewer | opus | reviewing a PR/diff before merge | diff reading + greps stay isolated; only findings return |
+
+**Coordination:** `hive_init.sh` scaffolds `.vision-quest/` (blackboard + per-agent mailbox/memory). Vision
+is the single writer of the blackboard; each agent writes only its own mailbox and memory; no agent touches
+git; irreversible/costly steps wait behind a human approval gate.
 
 Rule of thumb: **Haiku** for mechanical/high-volume (run-and-summarize, single-fact lookup),
 **Sonnet** for building and most review, **Opus** only for architecture and deep security reasoning.
-The main thread orchestrates and stays lean; the subagents do the heavy, noisy work.
+The main thread orchestrates (as Vision) and stays lean; the subagents do the heavy, noisy work.
 
 ## A typical run
 ```

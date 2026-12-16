@@ -15,7 +15,7 @@ the real app, not placeholders.
 | You want… | Use | Why |
 |---|---|---|
 | Fast agent-written scenes, no React/build, lightweight promo clips | **Hyperframes** (HeyGen, open-source, npm) | You write an HTML scene with CSS/JS animation; it captures frames in a headless browser → MP4. Least setup; ideal for "Claude, make the scene." |
-| A richer, data-driven video product, reusable templates, a preview player | **Remotion** (React) | More power and a timeline, more boilerplate. **License caveat:** free for individuals and small companies; **bigger companies pay** — fine for a hackathon/solo, but budget for a license if the startup grows. |
+| A richer, data-driven video product, reusable templates, a preview player | **Remotion** (React) | More power and a timeline, more boilerplate. For a fully editable, layered project with a localhost editor (Studio), use **`av-editor`** (ships a signature starter). **License caveat:** free for individuals and small companies; **bigger companies pay** — fine for a hackathon/solo, but budget for a license if the startup grows. |
 | Just editing real screen captures together | **ffmpeg** alone | No scene engine needed — trim, concat, music, GIF (see `assets/ffmpeg-cheatsheet.md`). |
 Default to **Hyperframes** for a quick highlight reel; reach for Remotion when you'll reuse a
 templated video system across releases. ffmpeg is the glue under both (audio, GIF, compression).

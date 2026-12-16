@@ -1,0 +1,20 @@
+{
+  "name": "Nen & Rhea Highlights",
+  "size": "reel",
+  "fps": 30,
+  "draft_folder": null,
+  "music": { "path": "song.mp3", "in": 0.0, "volume": 0.85, "fade_in": 0.5, "fade_out": 1.5 },
+  "beat_cut": { "beats_csv": "beats.csv", "every": 2 },
+  "clips": [
+    { "path": "clip1.mp4", "in": 1.0, "speed": 0.5, "intro": "Focus", "kenburns": true },
+    { "path": "clip2.mp4", "in": 0.5 },
+    { "path": "clip3.mp4", "in": 2.0, "kenburns": true }
+  ],
+  "obb": { "text": "Nen & Rhea", "sub": "December 2, 2026", "intro": "Wiping_In" },
+  "cbb": { "text": "Salamat", "sub": "@nenjii" },
+  "lower_thirds": [
+    { "text": "Nen — Groom", "at": 3.0, "dur": 2.5 },
+    { "text": "Rhea — Bride", "at": 7.0, "dur": 2.5 }
+  ],
+  "captions_srt": "captions.srt"
+}

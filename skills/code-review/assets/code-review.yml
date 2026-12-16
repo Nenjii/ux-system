@@ -1,0 +1,41 @@
+# TWP code review — automatic AI review on every PR (CodeRabbit-style, self-hosted).
+# Put this at .github/workflows/code-review.yml in the repo.
+# Requires repo secret ANTHROPIC_API_KEY (Settings → Secrets and variables → Actions).
+#
+# NOTE: pin the action to its current version and check its README for the exact
+# inputs — the Claude Code action evolves. This is a working template, not a frozen spec.
+name: TWP Code Review
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write   # to post the review comment
+  issues: write
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (full history for the diff)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: AI code review against the constitution
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Review only the PR diff, enforce the project's rules, keep it low-noise.
+          prompt: |
+            Review this pull request using the `code-review` skill.
+            Review the diff against `main`, not the whole repo.
+            Enforce ./constitution.md if present (security + cross-cutting concerns:
+            secrets, idempotency, validation, audit logging, encryption, authz, throughput)
+            and the TWP signature (tokens not hardcoded values, a11y, states).
+            Report findings ranked by severity with file:line and a concrete fix.
+            Be low-noise: skip anything the formatter/linter owns; no praise padding.
+            End with a verdict (approve / comment / request-changes) and the blocker count.
+          # If your plugin/skills aren't auto-discovered in CI, also check them out
+          # or vendor the code-review skill into the repo so the action can load it.
