@@ -59,9 +59,10 @@ specialists' screenshots, greps, and search dumps stay in *their* context; only 
 
 ## See the hive — `assets/hive_view.py`
 Two views of `.vision-quest/`, self-contained (no deps):
-- **The House of Vision** (default) — an isometric **pixel-art office** where each agent is a character
-  that works at its desk (monitor glows in its color), wanders when idle, and walks reports over to
-  Vision. Habbo / pixel-office style.
+- **The Mind Space** (default) — an isometric **pixel-art house** of themed rooms (the Mind Space library,
+  Ultron's Den with a wall of CRT TVs, a pickleball court, the lounge). Each agent is a character that works
+  at its desk when busy and, when idle, goes to watch TV, play pickleball, or read — and walks reports over
+  to Vision. Habbo / Habblaud / Vision-Quest style.
 - **Ops floor** (`--view dash`) — a dark control-room dashboard: each agent at a station with status,
   current task, last message, and a memory meter, plus objective, threads, and approval gates.
 ```bash

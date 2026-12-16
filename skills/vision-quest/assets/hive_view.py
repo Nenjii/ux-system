@@ -122,13 +122,13 @@ def render_office(state, live=False, sample=False):
 OFFICE_TEMPLATE = r"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vision Quest — House of Vision</title>
-<meta name="claude:search" content="An isometric pixel-art office called the House of Vision for the Vision Quest agent hive. Seven AI agents (Vision, J.A.R.V.I.S., F.R.I.D.A.Y., E.D.I.T.H., Ultron, Karen, Baymax) appear as pixel characters that work at their desks, wander when idle, and carry reports across the room to Vision. Habbo / Habblaud / Munder-Difflin style virtual office, animated on a canvas.">
+<title>Vision Quest — The Mind Space</title>
+<meta name="claude:search" content="The Mind Space — an isometric pixel-art multi-room house for the Vision Quest agent hive. Rooms include the Mind Space library, Ultron's Den with a wall of CRT TVs and a couch, a pickleball court, and a lounge. Seven AI agents (Vision, J.A.R.V.I.S., F.R.I.D.A.Y., E.D.I.T.H., Ultron, Karen, Baymax) appear as pixel characters who work at desks, watch TV, play pickleball, read, and carry reports. Habbo / Habblaud / Marvel Vision Quest style.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#0a0d16;--ink:#e8eefb;--ink2:#9fb2d0;--dim:#5a6b86;--line:#1b2535;--cyan:#7dd3fc;--pix:'Press Start 2P',ui-monospace,monospace}
-  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  :root{--bg:#07090f;--ink:#e8eefb;--ink2:#9fb2d0;--dim:#5a6b86;--line:#1b2535;--cyan:#7dd3fc;--pix:'Press Start 2P',ui-monospace,monospace}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
   *{box-sizing:border-box}
   html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:ui-monospace,Menlo,monospace;overflow:hidden}
   #stage{position:fixed;inset:0;display:block}
@@ -151,7 +151,7 @@ OFFICE_TEMPLATE = r"""<!DOCTYPE html>
 <canvas id="stage"></canvas>
 <div class="hud">
   <div>
-    <div class="title"><b>THE HOUSE OF VISION</b> %%SAMPLE%%</div>
+    <div class="title"><b>THE MIND SPACE</b> %%SAMPLE%%</div>
     <div class="obj"><b>Objective:</b> <span id="obj"></span></div>
   </div>
   <div class="chips">
@@ -169,195 +169,196 @@ const REDUCE = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const cv = document.getElementById('stage'), cx = cv.getContext('2d');
 let DPR = Math.min(2, devicePixelRatio||1), W=0, H=0;
 function resize(){ W=cv.width=innerWidth*DPR; H=cv.height=innerHeight*DPR; cv.style.width=innerWidth+'px'; cv.style.height=innerHeight+'px'; cx.imageSmoothingEnabled=false; }
-addEventListener('resize', ()=>{ resize(); fitCamera(); }); resize();
 
-// ---- isometric room ----
-const COLS=11, ROWS=9, TW=64, TH=32;        // tile size (world units, pre-DPR)
-const DESK = { vision:[5,4], jarvis:[2,2], karen:[5,1], friday:[8,2], edith:[2,6], ultron:[8,6], baymax:[5,7] };
-// work spot = one tile toward room centre from the desk
-function toward(t,c){ return t + Math.sign(c-t); }
-const SPOT = {}; for(const k in DESK){ const d=DESK[k]; SPOT[k]=[ toward(d[0],5), toward(d[1],4) ]; }
+// ---- grid + rooms ----
+const COLS=18, ROWS=13, TW=50, TH=25;
+const ROOMS=[
+ {name:'THE MIND SPACE', x0:1,y0:1,x1:8,y1:6,  floor:'#3a2d20', accent:'#a78bfa'},
+ {name:"ULTRON'S DEN",   x0:10,y0:1,x1:16,y1:5, floor:'#15191f', accent:'#f87171'},
+ {name:'PICKLEBALL',     x0:10,y0:7,x1:16,y1:11,floor:'#1d3a2c', accent:'#4ade80'},
+ {name:'THE LOUNGE',     x0:1,y0:8,x1:8,y1:11,  floor:'#232a38', accent:'#60a5fa'},
+];
+function roomAt(x,y){ x=Math.round(x); y=Math.round(y); for(const r of ROOMS) if(x>=r.x0&&x<=r.x1&&y>=r.y0&&y<=r.y1) return r; return null; }
+function tint(hex,d){ const n=parseInt(hex.slice(1),16); let r=(n>>16)+d,g=((n>>8)&255)+d,b=(n&255)+d; r=Math.max(0,Math.min(255,r));g=Math.max(0,Math.min(255,g));b=Math.max(0,Math.min(255,b)); return '#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1); }
+function floorCol(x,y){ const r=roomAt(x,y); const alt=((x+y)%2)?-4:4; return r? tint(r.floor,alt) : (((x+y)%2)?'#0d1118':'#0f131b'); }
 
 let cam={x:0,y:0,z:1}, drag=null;
 function iso(tx,ty){ return { x:(tx-ty)*TW/2, y:(tx+ty)*TH/2 }; }
 function world2screen(tx,ty){ const p=iso(tx,ty); return { x: W/2 + (p.x+cam.x)*cam.z, y: H/2 + (p.y+cam.y)*cam.z }; }
 function fitCamera(){ const roomW=(COLS+ROWS)*TW/2, roomH=(COLS+ROWS)*TH/2;
-  cam.z=Math.min(W*0.84/roomW, H*0.70/roomH); const c=iso(COLS/2,ROWS/2); cam.x=-c.x; cam.y=-c.y; }
+  cam.z=Math.min(W*0.92/roomW, H*0.78/roomH); const c=iso(COLS/2,ROWS/2); cam.x=-c.x; cam.y=-c.y; }
+addEventListener('resize', ()=>{ resize(); fitCamera(); }); resize();
 
 cv.addEventListener('mousedown',e=>drag={x:e.clientX,y:e.clientY,cx:cam.x,cy:cam.y});
 addEventListener('mouseup',()=>drag=null);
 addEventListener('mousemove',e=>{ if(drag){ cam.x=drag.cx+(e.clientX-drag.x)*DPR/cam.z; cam.y=drag.cy+(e.clientY-drag.y)*DPR/cam.z; }});
-cv.addEventListener('wheel',e=>{ e.preventDefault(); cam.z=Math.max(.6,Math.min(2.4,cam.z*(e.deltaY<0?1.1:0.9))); },{passive:false});
-// touch
+cv.addEventListener('wheel',e=>{ e.preventDefault(); cam.z=Math.max(.6,Math.min(2.6,cam.z*(e.deltaY<0?1.1:0.9))); },{passive:false});
 let tdrag=null;
 cv.addEventListener('touchstart',e=>{ const t=e.touches[0]; tdrag={x:t.clientX,y:t.clientY,cx:cam.x,cy:cam.y}; },{passive:true});
 cv.addEventListener('touchmove',e=>{ const t=e.touches[0]; if(tdrag){ cam.x=tdrag.cx+(t.clientX-tdrag.x)*DPR/cam.z; cam.y=tdrag.cy+(t.clientY-tdrag.y)*DPR/cam.z; } },{passive:true});
 
-// ---- agents ----
-const rnd=(a,b)=>a+Math.random()*(b-a);
-function mk(a){ const s=SPOT[a.slug]||[5,4]; return {
-  ...a, tx:s[0], ty:s[1], gx:s[0], gy:s[1], home:s, st:'home',
-  face:1, moving:false, t:rnd(0,6), bubble:null, bt:0, carry:false, cool:rnd(1,5) }; }
-let AG = STATE.agents.map(mk);
+// ---- desks (work spots) + leisure spots ----
+const DESK = { vision:[4,3], jarvis:[2,2], friday:[7,2], karen:[2,5], baymax:[7,5], edith:[6,4], ultron:[15,2] };
 const ORCH = STATE.orch||'vision';
+const COUCH_DEN=[[11,4],[12,4],[13,4]];        // face north (TV wall)
+const COUCH_LOUNGE=[[3,10],[4,10],[5,10]];
+const COURT=[[11,9],[15,9]];                    // one each side; ball between
+const READ=[[1,2],[8,2],[1,5],[8,5]];
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function mk(a){ const h=DESK[a.slug]||[4,3]; return { ...a, tx:h[0], ty:h[1], gx:h[0], gy:h[1],
+  home:h, st:'work', face:1, moving:false, t:rnd(0,6), bubble:null, bt:0, carry:false, cool:rnd(1,5),
+  act:null, seat:null, sit:false, rot:rnd(8,16) }; }
+let AG = STATE.agents.map(mk);
 function byslug(s){ return AG.find(a=>a.slug===s); }
-
-function floorTiles(){ const t=[]; for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++)t.push([x,y]); return t; }
-const FLOOR=floorTiles();
-function wanderTile(){ let x,y,g=0; do{ x=Math.floor(rnd(1,COLS-1)); y=Math.floor(rnd(1,ROWS-1)); g++; }while(g<8 && Math.abs(x-5)<1 && Math.abs(y-4)<1); return [x,y]; }
-
+const occupied=new Set(); const key=s=>s[0]+','+s[1];
+function freeSpot(list){ for(const s of list) if(!occupied.has(key(s))) return s; return null; }
+function release(a){ if(a.seat){ occupied.delete(key(a.seat)); a.seat=null; } a.act=null; a.sit=false; }
 function setGoal(a,gx,gy){ a.gx=gx; a.gy=gy; a.moving=true; }
-function arrive(a){ return Math.abs(a.tx-a.gx)<0.06 && Math.abs(a.ty-a.gy)<0.06; }
 
-let deliveries=0;
+let deliveries=0, ballPhase=0;
+function startDeliver(a,to,kind){ if(!to) return; deliveries++; a.st='deliver'; a.carry=true; a._to=to; a._kind=kind;
+  const s=DESK[to.slug]; setGoal(a, s[0]+(a.tx<s[0]?-0.6:0.6), s[1]+0.4); }
+function bubble(a,txt,ms){ a.bubble=txt; a.bt=ms||1300; }
+function courtCount(){ return AG.filter(a=>a.act==='play').length; }
+
+function assignLeisure(a){
+  let s=freeSpot(COUCH_DEN); if(s){ a.act='watch'; a.seat=s; occupied.add(key(s)); setGoal(a,s[0],s[1]); return; }
+  if(courtCount()<2){ const cs=freeSpot(COURT); if(cs){ a.act='play'; a.seat=cs; occupied.add(key(cs)); setGoal(a,cs[0],cs[1]); return; } }
+  s=freeSpot(COUCH_LOUNGE); if(s){ a.act='watch'; a.seat=s; occupied.add(key(s)); setGoal(a,s[0],s[1]); return; }
+  s=freeSpot(READ); if(s){ a.act='read'; a.seat=s; occupied.add(key(s)); setGoal(a,s[0],s[1]); return; }
+  a.act='wander'; setGoal(a, Math.round(rnd(2,7)), Math.round(rnd(8,11)));
+}
 function schedule(dt){
-  for(const a of AG){
-    a.cool-=dt;
-    if(a.cool>0) continue;
-    a.cool=rnd(4,8);
-    if(a.st==='deliver'||a.st==='return') continue;
-    if(a.slug===ORCH){ // Vision assigns to an idle agent now and then
-      const idle=AG.filter(x=>!x.working && x.slug!==ORCH && x.st!=='deliver');
-      if(idle.length && deliveries<1){ const to=idle[Math.floor(rnd(0,idle.length))]; startDeliver(a,to,'assign'); }
-      continue;
-    }
-    if(a.working && deliveries<1 && Math.random()<0.55){ startDeliver(a, byslug(ORCH), 'report'); }
+  for(const a of AG){ a.cool-=dt; if(a.cool>0) continue; a.cool=rnd(4,8);
+    if(a.st==='deliver'||a.st==='return'||!a.working) continue;
+    if(a.slug===ORCH){ const idle=AG.filter(x=>!x.working&&x.st!=='deliver'); if(idle.length&&deliveries<1) startDeliver(a,idle[0|rnd(0,idle.length)],'assign'); continue; }
+    if(deliveries<1 && Math.random()<0.5) startDeliver(a, byslug(ORCH),'report');
   }
 }
-function startDeliver(a,to,kind){ if(!to) return; deliveries++; a.st='deliver'; a.carry=true; a._to=to; a._kind=kind;
-  const s=SPOT[to.slug]; setGoal(a, s[0]+ (a.tx<s[0]?-0.5:0.5), s[1]); }
-function bubble(a,txt,ms){ a.bubble=txt; a.bt=ms||1400; }
-
 function tick(dt){
-  schedule(dt);
-  for(const a of AG){
-    a.t+=dt;
-    if(a.bt>0){ a.bt-=dt*1000; if(a.bt<=0) a.bubble=null; }
-    // movement
-    if(a.moving){
-      const dx=a.gx-a.tx, dy=a.gy-a.ty, d=Math.hypot(dx,dy), sp=(a.st==='idle'?1.6:2.4)*dt;
-      if(d<=sp){ a.tx=a.gx; a.ty=a.gy; a.moving=false; }
-      else{ a.tx+=dx/d*sp; a.ty+=dy/d*sp; const scr=iso(dx,dy); a.face=scr.x>=0?1:-1; }
-    }
-    // state machine
-    if(a.st==='deliver' && !a.moving){
-      bubble(a, a._kind==='assign'?'go!':'report', 1200);
-      a.carry=false; a.st='return'; setGoal(a,a.home[0],a.home[1]);
-      if(a._kind==='report' && a._to) bubble(a._to,'thx',900);
-    } else if(a.st==='return' && !a.moving){ a.st=a.working?'home':'idle'; deliveries=Math.max(0,deliveries-1); }
-    else if(a.st==='home'){ if(!a.working){ a.st='idle'; a.cool=rnd(.5,2);} else if(!arrive(a)&&!a.moving) setGoal(a,a.home[0],a.home[1]); }
-    else if(a.st==='idle'){
-      if(a.working){ a.st='home'; setGoal(a,a.home[0],a.home[1]); }
-      else if(!a.moving){ a.cool-=dt; if(a.cool<=0){ const w=wanderTile(); setGoal(a,w[0],w[1]); a.cool=rnd(1.5,3.5);} }
+  schedule(dt); ballPhase+=dt*1.5;
+  for(const a of AG){ a.t+=dt; if(a.bt>0){ a.bt-=dt*1000; if(a.bt<=0) a.bubble=null; }
+    if(a.moving){ const dx=a.gx-a.tx, dy=a.gy-a.ty, d=Math.hypot(dx,dy), sp=(a.working?2.4:1.7)*dt;
+      if(d<=sp){ a.tx=a.gx; a.ty=a.gy; a.moving=false; } else { a.tx+=dx/d*sp; a.ty+=dy/d*sp; a.face=iso(dx,dy).x>=0?1:-1; } }
+    // transitions on working flag
+    if(a.working && a.act){ release(a); a.st='work'; setGoal(a,a.home[0],a.home[1]); }
+    if(a.st==='deliver' && !a.moving){ bubble(a,a._kind==='assign'?'go!':'report',1100); if(a._to) bubble(a._to,'thx',800); a.carry=false; a.st='return'; setGoal(a,a.home[0],a.home[1]); }
+    else if(a.st==='return' && !a.moving){ deliveries=Math.max(0,deliveries-1); a.st=a.working?'work':'idle'; }
+    else if(a.working && a.st==='work'){ if(!a.moving && (Math.abs(a.tx-a.home[0])>0.1||Math.abs(a.ty-a.home[1])>0.1)) setGoal(a,a.home[0],a.home[1]); }
+    else if(!a.working){
+      if(a.st!=='idle'){ a.st='idle'; a.act=null; }
+      if(!a.act){ assignLeisure(a); }
+      else if(!a.moving){
+        a.sit = (a.act==='watch');
+        if(a.act==='watch'){ a.face=1; }
+        if(a.act==='play'){ const near=Math.abs((11+(Math.sin(ballPhase)+1)/2*4) - a.tx)<1.4; a._swing=near; }
+        a.rot-=dt; if(a.rot<=0){ a.rot=rnd(9,16); release(a); } // rotate activity
+      }
     }
   }
 }
 
 // ---- drawing ----
-function tileDiamond(sx,sy,z,fill,stroke){
-  const w=TW/2*z, h=TH/2*z;
-  cx.beginPath(); cx.moveTo(sx,sy-h); cx.lineTo(sx+w,sy); cx.lineTo(sx,sy+h); cx.lineTo(sx-w,sy); cx.closePath();
-  cx.fillStyle=fill; cx.fill(); if(stroke){ cx.strokeStyle=stroke; cx.lineWidth=1; cx.stroke(); }
-}
-function drawDesk(a){
-  const p=world2screen(DESK[a.slug][0],DESK[a.slug][1]); const z=cam.z, w=TW*0.42*z, d=TH*0.42*z, hgt=16*z;
-  // iso box
-  cx.fillStyle='#14202f'; // top
-  cx.beginPath(); cx.moveTo(p.x,p.y-d-hgt); cx.lineTo(p.x+w,p.y-hgt); cx.lineTo(p.x,p.y+d-hgt); cx.lineTo(p.x-w,p.y-hgt); cx.closePath(); cx.fill();
-  cx.fillStyle='#0e1824'; cx.beginPath(); cx.moveTo(p.x-w,p.y-hgt); cx.lineTo(p.x,p.y+d-hgt); cx.lineTo(p.x,p.y+d); cx.lineTo(p.x-w,p.y); cx.closePath(); cx.fill();
-  cx.fillStyle='#0b131d'; cx.beginPath(); cx.moveTo(p.x+w,p.y-hgt); cx.lineTo(p.x,p.y+d-hgt); cx.lineTo(p.x,p.y+d); cx.lineTo(p.x+w,p.y); cx.closePath(); cx.fill();
-  // monitor
-  const glow=a.working; cx.fillStyle=glow?a.accent:'#223';
-  const mw=10*z,mh=8*z,mx=p.x-mw/2,my=p.y-d-hgt-mh-2*z;
-  if(glow){ cx.shadowColor=a.accent; cx.shadowBlur=14*z; }
-  cx.fillRect(mx,my,mw,mh); cx.shadowBlur=0;
-  cx.fillStyle='#0a0f18'; cx.fillRect(mx+1*z,my+mh,2*z,3*z);
-  // nameplate
-  cx.font=`${7*z}px 'Press Start 2P', monospace`; cx.textAlign='center';
-  cx.fillStyle=a.slug===ORCH?a.accent:'#6b7f9c'; cx.fillText(a.name.replace(/\./g,''), p.x, p.y+d+9*z);
-}
-function drawChar(a){
-  const p=world2screen(a.tx,a.ty); const z=cam.z*1.35;  // pixel unit (sprite bigger than tile scale)
-  const bob=(a.moving?Math.abs(Math.sin(a.t*10))*2*z:(a.working?Math.sin(a.t*6)*1.1*z:0));
+function diamond(sx,sy,z,fill){ const w=TW/2*z,h=TH/2*z; cx.beginPath(); cx.moveTo(sx,sy-h); cx.lineTo(sx+w,sy); cx.lineTo(sx,sy+h); cx.lineTo(sx-w,sy); cx.closePath(); cx.fillStyle=fill; cx.fill(); }
+function box(p,z,w,d,h,topc,lc,rc){ cx.fillStyle=topc; cx.beginPath(); cx.moveTo(p.x,p.y-d-h); cx.lineTo(p.x+w,p.y-h); cx.lineTo(p.x,p.y+d-h); cx.lineTo(p.x-w,p.y-h); cx.closePath(); cx.fill();
+  cx.fillStyle=lc; cx.beginPath(); cx.moveTo(p.x-w,p.y-h); cx.lineTo(p.x,p.y+d-h); cx.lineTo(p.x,p.y+d); cx.lineTo(p.x-w,p.y); cx.closePath(); cx.fill();
+  cx.fillStyle=rc; cx.beginPath(); cx.moveTo(p.x+w,p.y-h); cx.lineTo(p.x,p.y+d-h); cx.lineTo(p.x,p.y+d); cx.lineTo(p.x+w,p.y); cx.closePath(); cx.fill(); }
+
+function drawDeskAt(tx,ty,accent,working){ const p=world2screen(tx,ty); const z=cam.z;
+  box(p,z,TW*0.36*z,TH*0.36*z,13*z,'#15202e','#0e1824','#0b131d');
+  const mw=10*z,mh=7*z,mx=p.x-mw/2,my=p.y-TH*0.36*z-13*z-mh-2*z;
+  if(working){ cx.shadowColor=accent; cx.shadowBlur=14*z; cx.fillStyle=accent; } else cx.fillStyle='#223';
+  cx.fillRect(mx,my,mw,mh); cx.shadowBlur=0; }
+function drawTVWall(){ const z=cam.z; // Ultron's den: stacked CRTs along y=0.6 across x 10..16
+  for(let x=10;x<=16;x++){ for(let row=0;row<2;row++){ const p=world2screen(x,0.6); const sz=10*z, gx=p.x-sz/2, gy=p.y-20*z-row*(sz+3*z);
+    cx.fillStyle='#0a0d12'; cx.fillRect(gx-2*z,gy-2*z,sz+4*z,sz+4*z);
+    const on=((x+row+Math.floor(performance.now()/300))%3)!==0; cx.fillStyle=on?'#2a4a7a':'#10161f';
+    if(on){ cx.shadowColor='#3b6ea5'; cx.shadowBlur=10*z; } cx.fillRect(gx,gy,sz,sz); cx.shadowBlur=0;
+    cx.fillStyle='rgba(255,255,255,.08)'; cx.fillRect(gx,gy+Math.floor(performance.now()/120%sz),sz,1*z); } } }
+function drawCouch(tiles,face){ const z=cam.z; const a=world2screen(tiles[0][0]-0.5,tiles[0][1]+0.4), b=world2screen(tiles[tiles.length-1][0]+0.5,tiles[tiles.length-1][1]+0.4);
+  for(const t of tiles){ const p=world2screen(t[0],t[1]+0.35); box(p,z,TW*0.34*z,TH*0.3*z,8*z,'#6b4a2f','#4e3620','#3c2a19'); // seat
+    const pb=world2screen(t[0],t[1]-0.05); box(pb,z,TW*0.34*z,TH*0.12*z,16*z,'#7a5636','#573c25','#43301d'); } }
+function drawTV(tx,ty){ const z=cam.z; const p=world2screen(tx,ty); box(p,z,9*z,5*z,3*z,'#10151c','#0b0f15','#090d12');
+  const sw=14*z,sh=10*z; const on=true; cx.fillStyle='#223b63'; if(on){cx.shadowColor='#3b6ea5';cx.shadowBlur=12*z;} cx.fillRect(p.x-sw/2,p.y-28*z,sw,sh); cx.shadowBlur=0; }
+function drawShelf(tx,ty){ const z=cam.z; const p=world2screen(tx,ty); box(p,z,TW*0.3*z,TH*0.3*z,30*z,'#2c1d12','#1f140c','#160e07');
+  for(let i=0;i<4;i++){ cx.fillStyle=['#7a3b3b','#3b5a7a','#6a6a3b','#4a3b6a'][i%4]; cx.fillRect(p.x-TW*0.26*z, p.y-28*z+i*7*z, TW*0.5*z, 4*z); } }
+function drawPlant(tx,ty){ const z=cam.z; const p=world2screen(tx,ty); box(p,z,6*z,3*z,7*z,'#3a2a1c','#2a1e14','#1f160e'); cx.fillStyle='#2f7d4f'; cx.beginPath(); cx.arc(p.x,p.y-14*z,7*z,0,7); cx.fill(); }
+function drawFire(tx,ty){ const z=cam.z; const p=world2screen(tx,ty); box(p,z,TW*0.32*z,TH*0.32*z,20*z,'#201510','#160e09','#100a06');
+  const f=Math.abs(Math.sin(performance.now()/180)); cx.shadowColor='#ff8a3b'; cx.shadowBlur=18*z; cx.fillStyle='#ff7a2b'; cx.fillRect(p.x-5*z,p.y-12*z-f*4*z,10*z,8*z+f*4*z); cx.shadowBlur=0; }
+function drawNet(){ const z=cam.z; const a=world2screen(13,7), b=world2screen(13,11);
+  cx.strokeStyle='rgba(255,255,255,.5)'; cx.lineWidth=2*z; cx.beginPath(); cx.moveTo(a.x,a.y-16*z); cx.lineTo(b.x,b.y-16*z); cx.stroke();
+  cx.strokeStyle='rgba(255,255,255,.18)'; cx.lineWidth=1*z; for(let i=0;i<=8;i++){ const u=i/8, x=a.x+(b.x-a.x)*u, y=a.y+(b.y-a.y)*u; cx.beginPath(); cx.moveTo(x,y-16*z); cx.lineTo(x,y); cx.stroke(); } }
+function drawCourtLines(){ const z=cam.z; cx.strokeStyle='rgba(255,255,255,.25)'; cx.lineWidth=2*z;
+  const c=[[10,7],[16,7],[16,11],[10,11]].map(t=>world2screen(t[0],t[1])); cx.beginPath(); cx.moveTo(c[0].x,c[0].y); for(const q of c.slice(1)) cx.lineTo(q.x,q.y); cx.closePath(); cx.stroke(); }
+function drawBall(){ if(courtCount()<2) return; const z=cam.z; const u=(Math.sin(ballPhase)+1)/2; const bx=11+u*4, by=9+Math.sin(ballPhase*2)*0.15; const p=world2screen(bx,by);
+  const hop=Math.abs(Math.sin(ballPhase*2))*10*z; cx.fillStyle='rgba(0,0,0,.3)'; cx.beginPath(); cx.ellipse(p.x,p.y,4*z,2*z,0,0,7); cx.fill();
+  cx.fillStyle='#eafb9a'; cx.beginPath(); cx.arc(p.x,p.y-6*z-hop,3.2*z,0,7); cx.fill(); }
+
+function drawChar(a){ const p=world2screen(a.tx,a.ty); const z=cam.z*1.35;
+  const bob=(a.moving?Math.abs(Math.sin(a.t*10))*2*z:(a.working&&!a.moving?Math.sin(a.t*6)*1.1*z:(a._swing?Math.sin(performance.now()/90)*2*z:0)));
   const x=p.x, y=p.y-bob, f=a.face;
-  // shadow
   cx.fillStyle='rgba(0,0,0,.33)'; cx.beginPath(); cx.ellipse(p.x,p.y+1*z,7*z,3.2*z,0,0,7); cx.fill();
   const R=(dx,dy,w,h,c)=>{ cx.fillStyle=c; cx.fillRect(Math.round(x+dx*z),Math.round(y+dy*z),Math.round(w*z),Math.round(h*z)); };
-  const leg=a.moving?Math.sin(a.t*10)*1.4:0;
-  R(-2.6+leg,-3,2.2,4,'#2b3650'); R(0.4-leg,-3,2.2,4,'#2b3650');        // legs
-  R(-3.2,-10,6.4,7,a.accent);                                          // torso (shirt)
-  R(-3.2,-4,6.4,1.4,'#1b2334');                                        // belt
-  R(f>0?2.8:-4.4,-9.5,1.6,5,a.accent);                                  // front arm
-  if(a.carry){ R(f>0?3.6:-5.2,-8,3,2.4,'#f3f4f6'); R(f>0?3.6:-5.2,-8,3,1.1,a.accent); } // envelope
-  R(-3,-16,6,6,'#f1c9a4');                                             // head
-  R(-3,-17,6,2.2,'#2a2a38');                                           // hair
-  R(f>0?0.4:-1.9,-13.4,1.5,1.5,'#141622');                              // eyes
-  if(a.working && !a.moving){ R(-4,-6.5+Math.sin(a.t*14)*0.6,2,1.4,'#f1c9a4'); R(2,-6.5-Math.sin(a.t*14)*0.6,2,1.4,'#f1c9a4'); } // typing hands
-  // name + status
+  if(a.sit){ R(-3.2,-7,6.4,6,a.accent); R(-2.8,-2,2.4,2.4,'#2b3650'); R(0.4,-2,2.4,2.4,'#2b3650');
+    R(-3,-13,6,6,'#f1c9a4'); R(-3,-14,6,2.2,'#2a2a38'); R(f>0?0.4:-1.9,-10.6,1.5,1.5,'#141622'); }
+  else { const leg=a.moving?Math.sin(a.t*10)*1.4:0;
+    R(-2.6+leg,-3,2.2,4,'#2b3650'); R(0.4-leg,-3,2.2,4,'#2b3650');
+    R(-3.2,-10,6.4,7,a.accent); R(-3.2,-4,6.4,1.4,'#1b2334');
+    R(f>0?2.8:-4.4,-9.5,1.6,5,a.accent);
+    if(a.carry){ R(f>0?3.6:-5.2,-8,3,2.4,'#f3f4f6'); R(f>0?3.6:-5.2,-8,3,1.1,a.accent); }
+    if(a._swing){ R(f>0?3.4:-5,-12,1.6,5,a.accent); }
+    R(-3,-16,6,6,'#f1c9a4'); R(-3,-17,6,2.2,'#2a2a38'); R(f>0?0.4:-1.9,-13.4,1.5,1.5,'#141622');
+    if(a.working && !a.moving){ R(-4,-6.5+Math.sin(a.t*14)*0.6,2,1.4,'#f1c9a4'); R(2,-6.5-Math.sin(a.t*14)*0.6,2,1.4,'#f1c9a4'); } }
   cx.textAlign='center';
-  cx.font=`${5*z}px 'Press Start 2P', monospace`;
-  cx.fillStyle=a.working?a.accent:'#8097b4'; cx.fillText(a.name.replace(/\./g,''), x, y-20*z);
+  cx.font=`${5*z}px 'Press Start 2P', monospace`; cx.fillStyle=a.working?a.accent:'#8097b4'; cx.fillText(a.name.replace(/\./g,''), x, y-20*z);
   cx.font=`${6*z}px ui-monospace, monospace`; cx.fillStyle='#7a8eab';
-  const stx=a.working?(a.task.length>15?a.task.slice(0,14)+'…':a.task):'idle';
-  cx.fillText(stx, x, y-13.5*z);
-  // bubble
-  if(a.bubble){ const t=a.bubble; cx.font=`${7*z}px 'Press Start 2P', monospace`; const w=cx.measureText(t).width+10*z;
-    const bx=x-w/2, by=y-34*z; cx.fillStyle='#f3f4f6'; cx.strokeStyle='#cbd5e1'; cx.lineWidth=z;
-    cx.fillRect(bx,by,w,13*z); cx.beginPath(); cx.moveTo(x-3*z,by+13*z); cx.lineTo(x+3*z,by+13*z); cx.lineTo(x,by+17*z); cx.fill();
-    cx.fillStyle='#141622'; cx.fillText(t,x,by+9*z); }
+  const st=a.working?(a.task.length>15?a.task.slice(0,14)+'…':a.task):(a.act==='play'?'pickleball':a.act==='watch'?'watching tv':a.act==='read'?'reading':'idle');
+  cx.fillText(st, x, y-13.5*z);
+  if(a.bubble){ const t=a.bubble; cx.font=`${7*z}px 'Press Start 2P', monospace`; const w=cx.measureText(t).width+10*z; const bx=x-w/2, by=y-34*z;
+    cx.fillStyle='#f3f4f6'; cx.fillRect(bx,by,w,13*z); cx.fillStyle='#141622'; cx.fillText(t,x,by+9*z); }
 }
-function drawVisionConsole(){ // a bigger central screen behind Vision
-  const d=DESK[ORCH]; const p=world2screen(d[0],d[1]-0.1); const z=cam.z;
-  cx.fillStyle='#0d1522'; const w=26*z,h=16*z; cx.fillRect(p.x-w/2,p.y-34*z,w,h);
-  cx.strokeStyle=ACCENT_ORCH; cx.lineWidth=1.4*z; cx.strokeRect(p.x-w/2,p.y-34*z,w,h);
-  cx.shadowColor=ACCENT_ORCH; cx.shadowBlur=18*z; cx.fillStyle=ACCENT_ORCH;
-  cx.fillRect(p.x-w/2+3*z,p.y-31*z, (w-6*z)*(0.4+0.3*Math.abs(Math.sin(performance.now()/600))), 2*z);
-  cx.fillRect(p.x-w/2+3*z,p.y-27*z, (w-6*z)*0.6, 2*z);
-  cx.fillRect(p.x-w/2+3*z,p.y-23*z, (w-6*z)*0.45, 2*z); cx.shadowBlur=0;
-}
-const ACCENT_ORCH = (STATE.agents.find(a=>a.slug===(STATE.orch||'vision'))||{accent:'#a78bfa'}).accent;
 
-function drawWalls(){
-  // back-left and back-right wall faces along row 0 / col 0
-  const z=cam.z;
-  cx.fillStyle='#0f1826';
-  // left wall (x=0 edge)
-  let a=world2screen(0,0), b=world2screen(0,ROWS), wh=40*z;
-  cx.beginPath(); cx.moveTo(a.x,a.y); cx.lineTo(b.x,b.y); cx.lineTo(b.x,b.y-wh); cx.lineTo(a.x,a.y-wh); cx.closePath(); cx.fill();
-  cx.fillStyle='#0c1420';
-  let c=world2screen(0,0), d=world2screen(COLS,0);
-  cx.beginPath(); cx.moveTo(c.x,c.y); cx.lineTo(d.x,d.y); cx.lineTo(d.x,d.y-wh); cx.lineTo(c.x,c.y-wh); cx.closePath(); cx.fill();
-}
+function roomLabel(r){ const z=cam.z; const p=world2screen((r.x0+r.x1)/2, r.y0-0.2); cx.textAlign='center';
+  cx.font=`${5.5*z}px 'Press Start 2P', monospace`; cx.fillStyle=r.accent+'99'; cx.fillText(r.name, p.x, p.y-6*z); }
 
 function frame(){
   cx.clearRect(0,0,W,H);
-  // floor
-  for(const [x,y] of FLOOR){ const p=world2screen(x,y); const shade=((x+y)%2)? '#182438':'#142031'; tileDiamond(p.x,p.y,cam.z,shade,'#1c2a3e'); }
-  drawWalls();
-  drawVisionConsole();
-  // depth-sorted: desks + chars by (tx+ty)
+  for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){ const p=world2screen(x,y); diamond(p.x,p.y,cam.z, floorCol(x,y)); }
+  for(const r of ROOMS) roomLabel(r);
+  drawCourtLines();
+  // furniture + agents, depth-sorted
   const items=[];
-  for(const a of AG){ items.push({k:DESK[a.slug][0]+DESK[a.slug][1]-0.3, f:()=>drawDesk(a)}); items.push({k:a.tx+a.ty, f:()=>drawChar(a)}); }
+  const push=(tx,ty,fn,off)=>items.push({k:tx+ty+(off||0), f:fn});
+  // library shelves (top + left wall), fireplace, desks
+  for(let x=1;x<=8;x++) push(x,0.6,()=>drawShelf(x,0.6),-0.3);
+  for(let y=1;y<=6;y++) push(0.6,y,()=>drawShelf(0.6,y),-0.3);
+  push(8,3,()=>drawFire(8,3),-0.2);
+  // den tv wall + couch
+  push(13,0.6,()=>drawTVWall(),-0.4);
+  push(12,4,()=>drawCouch(COUCH_DEN,'n'),-0.25);
+  // lounge couch + tv + plant
+  push(4,10,()=>drawCouch(COUCH_LOUNGE,'n'),-0.25);
+  push(4,8,()=>drawTV(4,8),-0.2); push(1,11,()=>drawPlant(1,11),-0.2);
+  // net
+  push(13,9,()=>drawNet(),-0.3);
+  // desks
+  for(const a of AG){ const d=DESK[a.slug]; push(d[0],d[1],()=>drawDeskAt(d[0],d[1],a.accent,a.working&&!a.moving&&a.st==='work'),-0.25); }
+  // ball + agents
+  for(const a of AG) push(a.tx,a.ty,()=>drawChar(a),0);
+  items.push({k:11+9, f:()=>drawBall()});
   items.sort((p,q)=>p.k-q.k); for(const it of items) it.f();
 }
 
 let last=performance.now();
 function loop(now){ const dt=Math.min(0.05,(now-last)/1000); last=now; if(!REDUCE) tick(dt); frame(); requestAnimationFrame(loop); }
-
-function applyState(s){
-  document.getElementById('obj').textContent=s.objective||'(no objective)';
+function applyState(s){ document.getElementById('obj').textContent=s.objective||'(no objective)';
   document.getElementById('active').textContent=s.active; document.getElementById('total').textContent=s.total;
-  document.getElementById('gates').textContent=s.gates.length;
-  document.getElementById('gatechip').className='chip'+(s.gates.length?' alert':'');
-  // legend
+  document.getElementById('gates').textContent=s.gates.length; document.getElementById('gatechip').className='chip'+(s.gates.length?' alert':'');
   document.getElementById('legend').innerHTML=s.agents.map(a=>`<span><i style="background:${a.accent}"></i>${a.name} · ${a.role}</span>`).join('');
-  // update agent working/task
-  for(const a of s.agents){ const g=byslug(a.slug); if(g){ g.working=a.working; g.task=a.task; } }
-}
+  for(const a of s.agents){ const g=byslug(a.slug); if(g){ g.working=a.working; g.task=a.task; } } }
 applyState(STATE); fitCamera();
-if(REDUCE){ for(const a of AG){ a.moving=false; } frame(); } else requestAnimationFrame(loop);
-
-if(LIVE){ setInterval(async()=>{ try{ const r=await fetch('state.json',{cache:'no-store'}); if(r.ok){ const s=await r.json(); applyState(s);} }catch(e){} }, 3000); }
+if(REDUCE){ for(const a of AG) a.moving=false; frame(); } else requestAnimationFrame(loop);
+if(LIVE){ setInterval(async()=>{ try{ const r=await fetch('state.json',{cache:'no-store'}); if(r.ok) applyState(await r.json()); }catch(e){} }, 3000); }
 </script>
 </body></html>"""
 
