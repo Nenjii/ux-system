@@ -57,6 +57,17 @@ specialists' screenshots, greps, and search dumps stay in *their* context; only 
 - `/vision-quest <goal>` — kick off an orchestrated run (the main thread acts as Vision via this skill).
 - Or invoke a single agent directly (e.g. "have Ultron audit `src/`") for a one-off specialist pass.
 
+## See the floor — `assets/hive_view.py`
+A visual control room that reads `.vision-quest/` and renders every agent at a station with a live
+status light, current task, last message, and a memory meter, plus the objective, open threads, and
+pending approval gates.
+```bash
+python hive_view.py                 # write hive.html — a snapshot of the floor
+python hive_view.py --serve 8777    # live floor at http://localhost:8777 (auto-refreshes every 3s)
+```
+Self-contained (no deps); the dark ops-floor dashboard. Run `--serve` in a second terminal while a
+hive run is going to watch Vision route work and agents light up as they pick up tasks. **Tested.**
+
 ## Honest limits (what this is, and isn't)
 - This is **not** a 24/7 autonomous swarm of long-running processes like the Munder Difflin desktop app.
   Claude Code subagents are invoked on demand and **can't spawn further subagents**, so **Vision runs in the
