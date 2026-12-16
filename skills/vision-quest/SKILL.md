@@ -27,27 +27,34 @@ hive_init.sh --goal "Build the clinic dashboard and harden it"
 Scaffolds `.vision-quest/` in the project: the shared **blackboard.md**, and a **mailbox/** + **memory/**
 file per agent. Idempotent (keeps the blackboard; `--force` resets). **Tested.**
 
-## Watch it — `assets/hive_view.py` (the Mind Space)
+## See the hive — `assets/hive_view.py`
+Three views of `.vision-quest/`, self-contained (no deps):
+- **The Mind Space** (default) — `assets/mindspace.html`, the isometric house floating in a starfield.
+  Agents work at their desk or in a room that fits the task (research in the Cinema, writing at the
+  kitchen table, planning by the fire), walk reports over to Vision, and live their lives in between:
+  talks, family scenes, movie night, a lawn drill, the pickleball court. Gemini and GPT stay at the
+  guest console. A `Token budget: NN%` line on the blackboard (or `--heat NN`) sets the core chip;
+  85% or more sets off the overheat scene.
+- **The House of Vision** (`--view office`) — the earlier pixel-art office: themed rooms (the library,
+  Ultron's Den with a wall of CRT TVs, a pickleball court, the lounge), characters that type at their
+  desk when busy and watch TV, play or read when idle. Habbo / Habblaud / Vision-Quest style.
+- **Ops floor** (`--view dash`) — a dark control-room dashboard: each agent at a station with status,
+  current task, last message, and a memory meter, plus objective, threads, and approval gates.
 ```bash
-python hive_view.py                 # writes .vision-quest/hive.html: the Mind Space, drawn from the hive's files
-python hive_view.py --view dash     # writes .vision-quest/dash.html: a plain status table instead
-python hive_view.py --serve --open  # live Mind Space on 127.0.0.1:8765, re-reads the hive every 3 s
-python hive_view.py --json          # print the state the page is drawn from
+python hive_view.py                 # write hive.html — the Mind Space
+python hive_view.py --view office   # the pixel office instead
+python hive_view.py --view dash     # the dashboard instead
+python hive_view.py --serve 8777    # LIVE at http://localhost:8777 — the page polls the hive every 3 s
+python hive_view.py --json          # print the state the pages are drawn from
 ```
-The Mind Space (`assets/mindspace.html`) is a one-floor isometric house floating in a starfield. Agents walk
-to their desk or a work room when the blackboard gives them a task (research goes to the Cinema, writing to
-the kitchen table, planning to the fire), deliver reports to Vision, and otherwise live their lives: chats,
-family scenes, movie night, a lawn drill, the pickleball court. Gemini and GPT stay at the guest console.
+Run `--serve` in a second terminal during a `/vision-quest` run and watch the floor come alive. **Tested.**
 - **What it reads:** `blackboard.md` (objective, decisions, open threads, approval gates, and the
   "Who's doing what" lines; anything other than `idle` counts as working), each `mailbox/<slug>.md`
-  (the newest line becomes that agent's finding), each `memory/<slug>.md` (note count), and the roster
-  (`<root>/roster.json`, else the one beside the script). A guest with `"guest": true` and a `"cli"`
-  name shows as connected when that CLI is on PATH.
-- **Token budget:** a `Token budget: NN%` line on the blackboard (or `--heat NN`) sets the heat chip;
-  85% or more sets off the overheat scene.
-- **The page itself** opens on its own too (off duty, no mission). `hive_view.py` only swaps in its
-  `STATE` and `LIVE` lines. Tasks typed in the page's task box are for show and aren't written back.
-- Read-only: it never writes the blackboard, mailboxes or memory.
+  (the newest line becomes that agent's last message), each `memory/<slug>.md` (note count), and the
+  roster (`<root>/roster.json`, else the one beside the script). A roster entry with `"guest": true`
+  and a `"cli"` name shows as connected when that CLI is on PATH. Read-only: it never writes the hive.
+- The Mind Space page also opens on its own (off duty). `hive_view.py` only swaps in its `STATE` and
+  `LIVE` lines; tasks typed in the page's task box are for show and aren't written back.
 
 ## Coordination model (the Munder Difflin patterns)
 - **Blackboard** (`.vision-quest/blackboard.md`) — the one source of truth: objective, plan, decisions,
@@ -78,22 +85,6 @@ specialists' screenshots, greps, and search dumps stay in *their* context; only 
 ## How to run it
 - `/vision-quest <goal>` — kick off an orchestrated run (the main thread acts as Vision via this skill).
 - Or invoke a single agent directly (e.g. "have Ultron audit `src/`") for a one-off specialist pass.
-
-## See the hive — `assets/hive_view.py`
-Two views of `.vision-quest/`, self-contained (no deps):
-- **The Mind Space** (default) — an isometric **pixel-art house** of themed rooms (the Mind Space library,
-  Ultron's Den with a wall of CRT TVs, a pickleball court, the lounge). Each agent is a character that works
-  at its desk when busy and, when idle, goes to watch TV, play pickleball, or read — and walks reports over
-  to Vision. Habbo / Habblaud / Vision-Quest style.
-- **Ops floor** (`--view dash`) — a dark control-room dashboard: each agent at a station with status,
-  current task, last message, and a memory meter, plus objective, threads, and approval gates.
-```bash
-python hive_view.py                 # write hive.html — the pixel office
-python hive_view.py --view dash     # the dashboard instead
-python hive_view.py --serve 8777    # LIVE at http://localhost:8777 — the office polls the hive and
-                                    #   characters react (typing when working, wandering when idle)
-```
-Run `--serve` in a second terminal during a `/vision-quest` run and watch the floor come alive. **Tested.**
 
 ## Honest limits (what this is, and isn't)
 - This is **not** a 24/7 autonomous swarm of long-running processes like the Munder Difflin desktop app.
