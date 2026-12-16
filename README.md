@@ -101,7 +101,7 @@ orchestrated by the `vision-quest` skill / `/vision-quest`.
 
 **Coordination:** `hive_init.sh` scaffolds `.vision-quest/` (blackboard + per-agent mailbox/memory). Vision
 is the single writer of the blackboard; each agent writes only its own mailbox and memory; no agent touches
-git; irreversible/costly steps wait behind a human approval gate. A visual **ops-floor** (`hive_view.py --serve`) renders the hive as a control room — each agent at a station with live status, current task, and memory.
+git; irreversible/costly steps wait behind a human approval gate. `hive_view.py` renders the hive two ways: **The House of Vision**, an isometric **pixel-art office** where each agent is a character that works at its desk, wanders when idle, and carries reports to Vision; and an **ops-floor** dashboard (`--view dash`). `--serve` makes it live.
 
 Rule of thumb: **Haiku** for mechanical/high-volume (run-and-summarize, single-fact lookup),
 **Sonnet** for building and most review, **Opus** only for architecture and deep security reasoning.

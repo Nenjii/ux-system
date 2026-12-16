@@ -57,16 +57,20 @@ specialists' screenshots, greps, and search dumps stay in *their* context; only 
 - `/vision-quest <goal>` — kick off an orchestrated run (the main thread acts as Vision via this skill).
 - Or invoke a single agent directly (e.g. "have Ultron audit `src/`") for a one-off specialist pass.
 
-## See the floor — `assets/hive_view.py`
-A visual control room that reads `.vision-quest/` and renders every agent at a station with a live
-status light, current task, last message, and a memory meter, plus the objective, open threads, and
-pending approval gates.
+## See the hive — `assets/hive_view.py`
+Two views of `.vision-quest/`, self-contained (no deps):
+- **The House of Vision** (default) — an isometric **pixel-art office** where each agent is a character
+  that works at its desk (monitor glows in its color), wanders when idle, and walks reports over to
+  Vision. Habbo / pixel-office style.
+- **Ops floor** (`--view dash`) — a dark control-room dashboard: each agent at a station with status,
+  current task, last message, and a memory meter, plus objective, threads, and approval gates.
 ```bash
-python hive_view.py                 # write hive.html — a snapshot of the floor
-python hive_view.py --serve 8777    # live floor at http://localhost:8777 (auto-refreshes every 3s)
+python hive_view.py                 # write hive.html — the pixel office
+python hive_view.py --view dash     # the dashboard instead
+python hive_view.py --serve 8777    # LIVE at http://localhost:8777 — the office polls the hive and
+                                    #   characters react (typing when working, wandering when idle)
 ```
-Self-contained (no deps); the dark ops-floor dashboard. Run `--serve` in a second terminal while a
-hive run is going to watch Vision route work and agents light up as they pick up tasks. **Tested.**
+Run `--serve` in a second terminal during a `/vision-quest` run and watch the floor come alive. **Tested.**
 
 ## Honest limits (what this is, and isn't)
 - This is **not** a 24/7 autonomous swarm of long-running processes like the Munder Difflin desktop app.
