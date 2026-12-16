@@ -1,6 +1,6 @@
 ---
 name: vision-quest
-description: Run a coordinated multi-agent effort — the Marvel-AI "hive" for ux-system, modeled on the Munder Difflin harness. Vision orchestrates a roster of specialist subagents (J.A.R.V.I.S. plan · F.R.I.D.A.Y. build · E.D.I.T.H. verify · Ultron security · Karen research · Baymax review) over a shared blackboard, per-agent mailboxes, and per-agent memory, with single-writer coordination and human approval gates. Use for a multi-step dev/freelance goal that needs planning plus several specialists, not a single quick task. Ships roster.json + hive_init.sh and the agents/ files.
+description: Run a coordinated multi-agent effort — the Marvel-AI "hive" for ux-system, modeled on the Munder Difflin harness. Vision orchestrates a roster of specialist subagents (J.A.R.V.I.S. plan · F.R.I.D.A.Y. build · E.D.I.T.H. verify · Ultron security · Karen research · Baymax review) over a shared blackboard, per-agent mailboxes, and per-agent memory, with single-writer coordination and human approval gates. Use for a multi-step dev/freelance goal that needs planning plus several specialists, not a single quick task. Ships roster.json + hive_init.sh + hive_view.py (the Mind Space view) and the agents/ files.
 ---
 
 # vision-quest — the Marvel-AI agent hive
@@ -26,6 +26,28 @@ hive_init.sh --goal "Build the clinic dashboard and harden it"
 ```
 Scaffolds `.vision-quest/` in the project: the shared **blackboard.md**, and a **mailbox/** + **memory/**
 file per agent. Idempotent (keeps the blackboard; `--force` resets). **Tested.**
+
+## Watch it — `assets/hive_view.py` (the Mind Space)
+```bash
+python hive_view.py                 # writes .vision-quest/hive.html: the Mind Space, drawn from the hive's files
+python hive_view.py --view dash     # writes .vision-quest/dash.html: a plain status table instead
+python hive_view.py --serve --open  # live Mind Space on 127.0.0.1:8765, re-reads the hive every 3 s
+python hive_view.py --json          # print the state the page is drawn from
+```
+The Mind Space (`assets/mindspace.html`) is a one-floor isometric house floating in a starfield. Agents walk
+to their desk or a work room when the blackboard gives them a task (research goes to the Cinema, writing to
+the kitchen table, planning to the fire), deliver reports to Vision, and otherwise live their lives: chats,
+family scenes, movie night, a lawn drill, the pickleball court. Gemini and GPT stay at the guest console.
+- **What it reads:** `blackboard.md` (objective, decisions, open threads, approval gates, and the
+  "Who's doing what" lines; anything other than `idle` counts as working), each `mailbox/<slug>.md`
+  (the newest line becomes that agent's finding), each `memory/<slug>.md` (note count), and the roster
+  (`<root>/roster.json`, else the one beside the script). A guest with `"guest": true` and a `"cli"`
+  name shows as connected when that CLI is on PATH.
+- **Token budget:** a `Token budget: NN%` line on the blackboard (or `--heat NN`) sets the heat chip;
+  85% or more sets off the overheat scene.
+- **The page itself** opens on its own too (off duty, no mission). `hive_view.py` only swaps in its
+  `STATE` and `LIVE` lines. Tasks typed in the page's task box are for show and aren't written back.
+- Read-only: it never writes the blackboard, mailboxes or memory.
 
 ## Coordination model (the Munder Difflin patterns)
 - **Blackboard** (`.vision-quest/blackboard.md`) — the one source of truth: objective, plan, decisions,
@@ -69,6 +91,7 @@ specialists' screenshots, greps, and search dumps stay in *their* context; only 
 
 ## Checklist
 - [ ] `.vision-quest/` scaffolded with the goal on the blackboard
+- [ ] `hive_view.py` run (or `--serve` left open) so the human can watch the floor
 - [ ] J.A.R.V.I.S. planned before building (non-trivial goals)
 - [ ] Each task assigned via mailbox + delegated to the right specialist by role/model
 - [ ] Vision reconciled the blackboard after each report (single-writer kept)
@@ -76,5 +99,5 @@ specialists' screenshots, greps, and search dumps stay in *their* context; only 
 - [ ] Final summary to the human: shipped / open / next
 
 ## Notes
-Roster: `assets/roster.json`. Scaffolder: `assets/hive_init.sh`. Agents: the plugin's `agents/` dir.
+Roster: `assets/roster.json`. Scaffolder: `assets/hive_init.sh`. Viewer: `assets/hive_view.py` + `assets/mindspace.html`. Agents: the plugin's `agents/` dir.
 The specialists use the ux-system skills (ux-foundations, app-*, ux-verify, av-*, cinetic, …) as their tools.
