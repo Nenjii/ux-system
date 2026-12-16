@@ -96,12 +96,12 @@ orchestrated by the `vision-quest` skill / `/vision-quest`.
 | **F.R.I.D.A.Y.** | builder | sonnet | implementing a screen/component/feature/edit from the locked decisions | the workhorse; the bulk of the work |
 | **E.D.I.T.H.** | verifier | sonnet (haiku-able) | checking a build — render + axe + signature eye-checks | screenshots + axe output stay in its context |
 | **Ultron** | security | opus | a security / `app-check` pass over a repo | many greps stay isolated; only findings return |
-| **Karen** | researcher | sonnet (haiku-able) | any fan-out search or "what's the best X right now" | search/page dumps stay out of the main thread |
-| **Baymax** | reviewer | opus | reviewing a PR/diff before merge | diff reading + greps stay isolated; only findings return |
+| **U.** | researcher | sonnet (haiku-able) | any fan-out search or "what's the best X right now" (the Stark Video Analyzer) | search/page dumps stay out of the main thread |
+| **D.U.M-E.** | reviewer | opus | reviewing a PR/diff before merge — puts out fires before they ship | diff reading + greps stay isolated; only findings return |
 
 **Coordination:** `hive_init.sh` scaffolds `.vision-quest/` (blackboard + per-agent mailbox/memory). Vision
 is the single writer of the blackboard; each agent writes only its own mailbox and memory; no agent touches
-git; irreversible/costly steps wait behind a human approval gate. `hive_view.py` renders the hive two ways: **The Mind Space**, an isometric **pixel-art house** of themed rooms (library, Ultron's TV den, pickleball court, lounge) where each agent is a character that works at its desk and, when idle, watches TV, plays pickleball, or reads; and an **ops-floor** dashboard (`--view dash`). `--serve` makes it live.
+git; irreversible/costly steps wait behind a human approval gate. A visual **ops-floor** (`hive_view.py --serve`) renders the hive as a control room — each agent at a station with live status, current task, and memory.
 
 Rule of thumb: **Haiku** for mechanical/high-volume (run-and-summarize, single-fact lookup),
 **Sonnet** for building and most review, **Opus** only for architecture and deep security reasoning.
@@ -116,9 +116,24 @@ The main thread orchestrates (as Vision) and stays lean; the subagents do the he
 ```
 
 ## Install
-- **Claude Code:** `/plugin` → add from local path → point at this `ux-system` folder. Skills trigger by task; commands appear as `/ux-*`.
-- **Other SKILL.md agents (Cursor/Codex/OpenCode):** copy `skills/<name>/` into the agent's skills dir.
-- **Verify needs** (once per project): `npm i -D playwright @axe-core/playwright && npx playwright install chromium`.
+
+This folder is both the plugin **and** its own one-plugin marketplace (`twp`). Install it in your
+Mac terminal:
+
+```bash
+claude plugin marketplace add ~/ux-system     # register the marketplace (once)
+claude plugin install ux-system@twp           # install at user scope (every project)
+claude plugin list                            # → ux-system@twp  ✔ enabled
+```
+
+- Skills auto-trigger by task; commands run **prefixed**, e.g. `/ux-system:ux-new`, `/ux-system:ux-craft`, `/ux-system:capcut-handoff`.
+- **Edits apply on reload** — because the source is this local folder, changes take effect at the next session start or `/reload-plugins`; no version bump or reinstall needed.
+- **Quick test without installing:** `claude --plugin-dir ~/ux-system` loads it for one session.
+- **Scope:** user scope = every project on this Mac. Local plugins load in local Claude Code (terminal, desktop app, VS Code) — not in cloud sessions at claude.ai/code.
+- **Share it later:** push this repo to GitHub, then others run `claude plugin marketplace add <owner>/ux-system` and `claude plugin install ux-system@twp`.
+
+**Other SKILL.md agents (Cursor/Codex/OpenCode):** copy `skills/<name>/` into the agent's skills dir.
+**Verify needs** (once per project): `npm i -D playwright @axe-core/playwright && npx playwright install chromium`.
 
 ## Pair with
 **shadcn-ui/ui** (MIT) or **radix-ui/primitives** (MIT) for component *code* — style them to the

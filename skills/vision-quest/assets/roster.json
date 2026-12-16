@@ -1,6 +1,6 @@
 {
   "name": "vision-quest",
-  "description": "The Marvel-AI agent hive for ux-system — a Munder-Difflin-style coordinated team for dev + freelance work. Vision orchestrates; the rest are specialists keyed to ux-system roles.",
+  "description": "The Marvel-AI agent hive for ux-system \u2014 a Munder-Difflin-style coordinated team for dev + freelance work. Vision orchestrates; the rest are specialists keyed to ux-system roles.",
   "orchestrator": "vision",
   "coordination": {
     "root": ".vision-quest",
@@ -10,19 +10,54 @@
     "single_writer": "Only Vision writes the blackboard; each agent writes only its own mailbox/<name>.md and memory/<name>.md."
   },
   "agents": [
-    { "slug": "vision",  "name": "Vision",      "role": "orchestrator / supervisor", "model": "opus",
-      "charter": "Runs the floor. Reads the goal, decomposes it, assigns work, reconciles the blackboard, decides who works on what, holds approval gates. The one the human talks to." },
-    { "slug": "jarvis",  "name": "J.A.R.V.I.S.", "role": "architect / planner", "model": "opus",
-      "charter": "Up-front hard reasoning: blueprint, spec, constitution, task breakdown, locked decisions. Done once, early." },
-    { "slug": "friday",  "name": "F.R.I.D.A.Y.", "role": "builder", "model": "sonnet",
-      "charter": "The workhorse — implements screens, components, features, and video/edit tasks from the locked decisions." },
-    { "slug": "edith",   "name": "E.D.I.T.H.",   "role": "verifier / QA", "model": "sonnet",
-      "charter": "Checks a build: renders at breakpoints, axe a11y, signature eye-checks, Core Web Vitals. Sees everything; screenshots stay in its context." },
-    { "slug": "ultron",  "name": "Ultron",       "role": "security auditor", "model": "opus",
-      "charter": "Adversarial red-team pass over a repo — authz, injection/XSS/CSRF, secrets, uploads. Thinks like the attacker. Many greps stay isolated." },
-    { "slug": "karen",   "name": "Karen",        "role": "researcher / recon", "model": "sonnet",
-      "charter": "Any fan-out search or 'what's the best X right now'. Search and page dumps stay out of the main thread; only the short report returns." },
-    { "slug": "baymax",  "name": "Baymax",       "role": "reviewer", "model": "opus",
-      "charter": "Reviews a PR/diff before merge — correctness, signature, constitution. Thorough and caring; diff reading + greps stay isolated." }
+    {
+      "slug": "vision",
+      "name": "Vision",
+      "role": "orchestrator / supervisor",
+      "model": "opus",
+      "charter": "Runs the floor. Reads the goal, decomposes it, assigns work, reconciles the blackboard, decides who works on what, holds approval gates. The one the human talks to."
+    },
+    {
+      "slug": "jarvis",
+      "name": "J.A.R.V.I.S.",
+      "role": "architect / planner",
+      "model": "opus",
+      "charter": "Up-front hard reasoning: blueprint, spec, constitution, task breakdown, locked decisions. Done once, early."
+    },
+    {
+      "slug": "friday",
+      "name": "F.R.I.D.A.Y.",
+      "role": "builder",
+      "model": "sonnet",
+      "charter": "The workhorse \u2014 implements screens, components, features, and video/edit tasks from the locked decisions."
+    },
+    {
+      "slug": "edith",
+      "name": "E.D.I.T.H.",
+      "role": "verifier / QA",
+      "model": "sonnet",
+      "charter": "Checks a build: renders at breakpoints, axe a11y, signature eye-checks, Core Web Vitals. Sees everything; screenshots stay in its context."
+    },
+    {
+      "slug": "ultron",
+      "name": "Ultron",
+      "role": "security auditor",
+      "model": "opus",
+      "charter": "Adversarial red-team pass over a repo \u2014 authz, injection/XSS/CSRF, secrets, uploads. Thinks like the attacker. Many greps stay isolated."
+    },
+    {
+      "slug": "u",
+      "name": "U.",
+      "role": "researcher / recon",
+      "model": "sonnet",
+      "charter": "Any fan-out search or 'what's the best X right now', plus video/log analysis. Search and page dumps stay out of the main thread; only the short report returns. (Stark's Video Analyzer / Defragger.)"
+    },
+    {
+      "slug": "dum-e",
+      "name": "D.U.M-E.",
+      "role": "reviewer",
+      "model": "opus",
+      "charter": "Reviews a PR/diff before merge \u2014 correctness, signature, constitution. Puts out fires before they ship. (Stark's maintenance arm.)"
+    }
   ]
 }

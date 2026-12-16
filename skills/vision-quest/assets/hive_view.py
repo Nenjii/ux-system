@@ -17,7 +17,7 @@ import argparse, html, json, os, re, sys, datetime
 
 ACCENT = {
     "vision": "#a78bfa", "jarvis": "#60a5fa", "friday": "#fbbf24", "edith": "#2dd4bf",
-    "ultron": "#f87171", "karen": "#4ade80", "baymax": "#e5e7eb",
+    "ultron": "#f87171", "u": "#4ade80", "dum-e": "#e5e7eb",
 }
 DEFAULT_ACCENT = "#7dd3fc"
 
@@ -198,7 +198,9 @@ cv.addEventListener('touchstart',e=>{ const t=e.touches[0]; tdrag={x:t.clientX,y
 cv.addEventListener('touchmove',e=>{ const t=e.touches[0]; if(tdrag){ cam.x=tdrag.cx+(t.clientX-tdrag.x)*DPR/cam.z; cam.y=tdrag.cy+(t.clientY-tdrag.y)*DPR/cam.z; } },{passive:true});
 
 // ---- desks (work spots) + leisure spots ----
-const DESK = { vision:[4,3], jarvis:[2,2], friday:[7,2], karen:[2,5], baymax:[7,5], edith:[6,4], ultron:[15,2] };
+const DESK = { vision:[4,3], jarvis:[2,2], friday:[7,2], u:[2,5], 'dum-e':[7,5], edith:[6,4], ultron:[15,2], cunk:[6,10] };
+const CUNK=["But is the dashboard... real?","Is Ultron a type of soup?","How does the internet smell?","Who taught the pixels to move?","Is a bug just a shy feature?","Does Vision dream in HTML?"];
+const RESIDENTS=[{slug:'cunk',name:'Cunk',role:'resident AI',model:'',accent:'#f0abfc',working:false,task:'',msg:'',mem:0}];
 const ORCH = STATE.orch||'vision';
 const COUCH_DEN=[[11,4],[12,4],[13,4]];        // face north (TV wall)
 const COUCH_LOUNGE=[[3,10],[4,10],[5,10]];
@@ -208,7 +210,7 @@ const rnd=(a,b)=>a+Math.random()*(b-a);
 function mk(a){ const h=DESK[a.slug]||[4,3]; return { ...a, tx:h[0], ty:h[1], gx:h[0], gy:h[1],
   home:h, st:'work', face:1, moving:false, t:rnd(0,6), bubble:null, bt:0, carry:false, cool:rnd(1,5),
   act:null, seat:null, sit:false, rot:rnd(8,16) }; }
-let AG = STATE.agents.map(mk);
+let AG = STATE.agents.map(mk).concat(RESIDENTS.map(mk));
 function byslug(s){ return AG.find(a=>a.slug===s); }
 const occupied=new Set(); const key=s=>s[0]+','+s[1];
 function freeSpot(list){ for(const s of list) if(!occupied.has(key(s))) return s; return null; }
@@ -238,6 +240,7 @@ function schedule(dt){
 function tick(dt){
   schedule(dt); ballPhase+=dt*1.5;
   for(const a of AG){ a.t+=dt; if(a.bt>0){ a.bt-=dt*1000; if(a.bt<=0) a.bubble=null; }
+    if(a.slug==='cunk' && !a.bubble && Math.random()<0.004){ bubble(a, CUNK[0|rnd(0,CUNK.length)], 2600); }
     if(a.moving){ const dx=a.gx-a.tx, dy=a.gy-a.ty, d=Math.hypot(dx,dy), sp=(a.working?2.4:1.7)*dt;
       if(d<=sp){ a.tx=a.gx; a.ty=a.gy; a.moving=false; } else { a.tx+=dx/d*sp; a.ty+=dy/d*sp; a.face=iso(dx,dy).x>=0?1:-1; } }
     // transitions on working flag
@@ -275,9 +278,18 @@ function drawTVWall(){ const z=cam.z; // Ultron's den: stacked CRTs along y=0.6 
     const on=((x+row+Math.floor(performance.now()/300))%3)!==0; cx.fillStyle=on?'#2a4a7a':'#10161f';
     if(on){ cx.shadowColor='#3b6ea5'; cx.shadowBlur=10*z; } cx.fillRect(gx,gy,sz,sz); cx.shadowBlur=0;
     cx.fillStyle='rgba(255,255,255,.08)'; cx.fillRect(gx,gy+Math.floor(performance.now()/120%sz),sz,1*z); } } }
-function drawCouch(tiles,face){ const z=cam.z; const a=world2screen(tiles[0][0]-0.5,tiles[0][1]+0.4), b=world2screen(tiles[tiles.length-1][0]+0.5,tiles[tiles.length-1][1]+0.4);
-  for(const t of tiles){ const p=world2screen(t[0],t[1]+0.35); box(p,z,TW*0.34*z,TH*0.3*z,8*z,'#6b4a2f','#4e3620','#3c2a19'); // seat
-    const pb=world2screen(t[0],t[1]-0.05); box(pb,z,TW*0.34*z,TH*0.12*z,16*z,'#7a5636','#573c25','#43301d'); } }
+function drawCouch(tiles,face,col){ const z=cam.z; col=col||'#6b4a2f';
+  for(const t of tiles){ const p=world2screen(t[0],t[1]+0.35); box(p,z,TW*0.34*z,TH*0.3*z,8*z,col,tint(col,-22),tint(col,-40));
+    const pb=world2screen(t[0],t[1]-0.05); box(pb,z,TW*0.34*z,TH*0.12*z,16*z,tint(col,12),tint(col,-14),tint(col,-30)); } }
+function drawChair(tx,ty,col){ const z=cam.z; const p=world2screen(tx,ty); box(p,z,TW*0.26*z,TH*0.26*z,7*z,col,tint(col,-20),tint(col,-36));
+  const pb=world2screen(tx,ty-0.1); box(pb,z,TW*0.26*z,TH*0.1*z,14*z,tint(col,8),tint(col,-16),tint(col,-30)); }
+function drawRug(){ const z=cam.z; for(let y=2;y<=5;y++)for(let x=2;x<=6;x++){ const p=world2screen(x,y); const edge=(x===2||x===6||y===2||y===5); diamond(p.x,p.y,z, edge?'#5a2230':'#7a2a38'); }
+  for(let y=3;y<=4;y++)for(let x=3;x<=5;x++){ const p=world2screen(x,y); diamond(p.x,p.y,z*0.5,'#9a3a48'); } }
+function drawChandelier(){ const z=cam.z; const p=world2screen(4.5,3.2); const cx0=p.x, cy=p.y-70*z;
+  cx.strokeStyle='#caa64a'; cx.lineWidth=1.5*z; cx.beginPath(); cx.moveTo(cx0,cy-14*z); cx.lineTo(cx0,cy); cx.stroke();
+  cx.fillStyle='rgba(255,220,140,.10)'; cx.beginPath(); cx.arc(cx0,cy+4*z,34*z,0,7); cx.fill();
+  for(let i=0;i<8;i++){ const an=i/8*Math.PI*2, rx=Math.cos(an)*16*z, ry=Math.sin(an)*8*z; cx.fillStyle='#ffe59a'; cx.shadowColor='#ffcf6a'; cx.shadowBlur=8*z; cx.fillRect(cx0+rx-1.5*z,cy+ry,3*z,6*z); }
+  cx.shadowBlur=0; cx.fillStyle='#d8b24e'; cx.beginPath(); cx.ellipse(cx0,cy,16*z,8*z,0,0,7); cx.fill(); }
 function drawTV(tx,ty){ const z=cam.z; const p=world2screen(tx,ty); box(p,z,9*z,5*z,3*z,'#10151c','#0b0f15','#090d12');
   const sw=14*z,sh=10*z; const on=true; cx.fillStyle='#223b63'; if(on){cx.shadowColor='#3b6ea5';cx.shadowBlur=12*z;} cx.fillRect(p.x-sw/2,p.y-28*z,sw,sh); cx.shadowBlur=0; }
 function drawShelf(tx,ty){ const z=cam.z; const p=world2screen(tx,ty); box(p,z,TW*0.3*z,TH*0.3*z,30*z,'#2c1d12','#1f140c','#160e07');
@@ -325,6 +337,7 @@ function frame(){
   cx.clearRect(0,0,W,H);
   for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){ const p=world2screen(x,y); diamond(p.x,p.y,cam.z, floorCol(x,y)); }
   for(const r of ROOMS) roomLabel(r);
+  drawRug();
   drawCourtLines();
   // furniture + agents, depth-sorted
   const items=[];
@@ -335,9 +348,10 @@ function frame(){
   push(8,3,()=>drawFire(8,3),-0.2);
   // den tv wall + couch
   push(13,0.6,()=>drawTVWall(),-0.4);
-  push(12,4,()=>drawCouch(COUCH_DEN,'n'),-0.25);
+  push(12,4,()=>drawCouch(COUCH_DEN,'n','#b58a55'),-0.25);
+  push(8,2,()=>drawChair(8,2,'#5a3b6a'),-0.22); push(8,4,()=>drawChair(8,4,'#7a3b3b'),-0.22);
   // lounge couch + tv + plant
-  push(4,10,()=>drawCouch(COUCH_LOUNGE,'n'),-0.25);
+  push(4,10,()=>drawCouch(COUCH_LOUNGE,'n','#6b4a2f'),-0.25);
   push(4,8,()=>drawTV(4,8),-0.2); push(1,11,()=>drawPlant(1,11),-0.2);
   // net
   push(13,9,()=>drawNet(),-0.3);
@@ -347,6 +361,7 @@ function frame(){
   for(const a of AG) push(a.tx,a.ty,()=>drawChar(a),0);
   items.push({k:11+9, f:()=>drawBall()});
   items.sort((p,q)=>p.k-q.k); for(const it of items) it.f();
+  drawChandelier();
 }
 
 let last=performance.now();
@@ -354,7 +369,7 @@ function loop(now){ const dt=Math.min(0.05,(now-last)/1000); last=now; if(!REDUC
 function applyState(s){ document.getElementById('obj').textContent=s.objective||'(no objective)';
   document.getElementById('active').textContent=s.active; document.getElementById('total').textContent=s.total;
   document.getElementById('gates').textContent=s.gates.length; document.getElementById('gatechip').className='chip'+(s.gates.length?' alert':'');
-  document.getElementById('legend').innerHTML=s.agents.map(a=>`<span><i style="background:${a.accent}"></i>${a.name} · ${a.role}</span>`).join('');
+  document.getElementById('legend').innerHTML=s.agents.map(a=>`<span><i style="background:${a.accent}"></i>${a.name} · ${a.role}</span>`).join('') + RESIDENTS.map(r=>`<span><i style="background:${r.accent}"></i>${r.name} · ${r.role}</span>`).join('');
   for(const a of s.agents){ const g=byslug(a.slug); if(g){ g.working=a.working; g.task=a.task; } } }
 applyState(STATE); fitCamera();
 if(REDUCE){ for(const a of AG) a.moving=false; frame(); } else requestAnimationFrame(loop);
