@@ -174,7 +174,7 @@ function resize(){ W=cv.width=innerWidth*DPR; H=cv.height=innerHeight*DPR; cv.st
 const COLS=18, ROWS=13, TW=50, TH=25;
 const ROOMS=[
  {name:'THE MIND SPACE', x0:1,y0:1,x1:8,y1:6,  floor:'#6b472e', accent:'#a78bfa'},
- {name:"ULTRON'S DEN",   x0:10,y0:1,x1:16,y1:5, floor:'#3b4252', accent:'#f87171'},
+ {name:"ULTRON'S DEN",   x0:10,y0:1,x1:16,y1:5, floor:'#3f3328', accent:'#f87171'},
  {name:'PICKLEBALL',     x0:10,y0:7,x1:16,y1:11,floor:'#356844', accent:'#4ade80'},
  {name:'THE PARLOR',     x0:1,y0:8,x1:8,y1:11,  floor:'#5c3d28', accent:'#60a5fa'},
 ];
@@ -277,9 +277,11 @@ function drawDeskAt(tx,ty,accent,working,lamp){ const p=world2screen(tx,ty); con
   if(lamp){ cx.fillStyle='#1f5a3a'; cx.fillRect(p.x+5*z,my+2*z,8*z,3*z); cx.shadowColor='#ffd98a'; cx.shadowBlur=12*z; cx.fillStyle='#ffe3a0'; cx.fillRect(p.x+6*z,my+5*z,6*z,2*z); cx.shadowBlur=0; } }
 function drawLamppost(tx,ty){ const z=cam.z; const p=world2screen(tx,ty); cx.fillStyle='#2a2a30'; cx.fillRect(p.x-1.5*z,p.y-40*z,3*z,40*z); cx.shadowColor='#ffcc70'; cx.shadowBlur=16*z; cx.fillStyle='#ffe3a0'; cx.fillRect(p.x-4*z,p.y-50*z,8*z,8*z); cx.shadowBlur=0; }
 function drawHedge(tx,ty){ const z=cam.z; const p=world2screen(tx,ty); box(p,z,TW*0.42*z,TH*0.42*z,10*z,'#255233','#1e3f28','#182f1f'); }
+function drawEasel(tx,ty){ const z=cam.z; const p=world2screen(tx,ty); cx.strokeStyle='#5a4330'; cx.lineWidth=2*z; cx.beginPath(); cx.moveTo(p.x,p.y); cx.lineTo(p.x-6*z,p.y-22*z); cx.moveTo(p.x,p.y); cx.lineTo(p.x+6*z,p.y-22*z); cx.stroke(); cx.fillStyle='#e8e0cf'; cx.fillRect(p.x-7*z,p.y-30*z,14*z,16*z); cx.fillStyle='#4a7a9a'; cx.fillRect(p.x-5*z,p.y-28*z,10*z,6*z); cx.fillStyle='#7aa86a'; cx.fillRect(p.x-5*z,p.y-21*z,10*z,4*z); }
+function drawSculpture(tx,ty){ const z=cam.z; const p=world2screen(tx,ty); box(p,z,6*z,3*z,10*z,'#3a3228','#2a241c','#1f1a14'); cx.fillStyle='#d8d4cc'; cx.beginPath(); cx.arc(p.x,p.y-16*z,4*z,0,7); cx.fill(); cx.fillRect(p.x-3*z,p.y-14*z,6*z,6*z); }
 function drawRack(tx,ty){ const z=cam.z; const p=world2screen(tx,ty); box(p,z,TW*0.28*z,TH*0.28*z,34*z,'#1a1e26','#12151c','#0d1014'); for(let i=0;i<5;i++){ cx.fillStyle=(i%2)?'#ef4444':'#5a1a1a'; cx.fillRect(p.x-TW*0.18*z,p.y-30*z+i*6*z,3*z,2*z); } }
 function drawLightPools(){ const z=cam.z; const pool=(tx,ty,rad,c)=>{ const p=world2screen(tx,ty); const g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,rad*z); g.addColorStop(0,c); g.addColorStop(1,'rgba(255,204,112,0)'); cx.fillStyle=g; cx.beginPath(); cx.arc(p.x,p.y,rad*z,0,7); cx.fill(); };
-  pool(4.5,3.5,130,'rgba(255,204,112,0.16)'); pool(4,3,55,'rgba(255,214,140,0.14)'); pool(11,7.5,70,'rgba(255,204,112,0.12)'); pool(15,11,70,'rgba(255,204,112,0.12)'); pool(4,10,70,'rgba(255,204,112,0.08)'); }
+  pool(4.5,3.5,130,'rgba(255,204,112,0.16)'); pool(4,3,55,'rgba(255,214,140,0.14)'); pool(11,7.5,70,'rgba(255,204,112,0.12)'); pool(15,11,70,'rgba(255,204,112,0.12)'); pool(4,10,70,'rgba(255,204,112,0.08)'); pool(13,3,80,'rgba(255,190,120,0.07)'); }
 function drawTVWall(){ const z=cam.z; // Ultron's den: stacked CRTs along y=0.6 across x 10..16
   for(let x=10;x<=16;x++){ for(let row=0;row<2;row++){ const p=world2screen(x,0.6); const sz=10*z, gx=p.x-sz/2, gy=p.y-20*z-row*(sz+3*z);
     cx.fillStyle='#0a0d12'; cx.fillRect(gx-2*z,gy-2*z,sz+4*z,sz+4*z);
@@ -401,7 +403,7 @@ function frame(){
   push(4,10,()=>drawCouch(COUCH_LOUNGE,'n','#8c5332'),-0.25);
   push(4,8,()=>drawTV(4,8),-0.2); push(1,11,()=>drawPlant(1,11),-0.2); push(1,8,()=>drawPlant(1,8),-0.2); push(8,11,()=>drawPlant(8,11),-0.2);
   for(let x=10;x<=16;x++){ push(x,6.6,()=>drawHedge(x,6.6),-0.35); } push(11,7.3,()=>drawLamppost(11,7.3),-0.3); push(15,11,()=>drawLamppost(15,11),-0.3);
-  push(16,2,()=>drawRack(16,2),-0.35); push(16,4,()=>drawRack(16,4),-0.35);
+  push(16,2,()=>drawEasel(16,2),-0.3); push(15,5,()=>drawSculpture(15,5),-0.3);
   // net
   push(13,9,()=>drawNet(),-0.3);
   // desks
