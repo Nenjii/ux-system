@@ -48,7 +48,7 @@ When you hit one of these forks, this is the answer. Override in `DESIGN.md` onl
 | Overlay | ask "does it block?" → modal only for critical/destructive; else sheet (mobile) / popover / drawer |
 | Loading | <300ms show nothing · skeleton (known shape) · spinner (<3s unknown) · progress (>3s, known %) · optimistic for reversible |
 | Feedback budget | respond within 400ms (Doherty) |
-| Validation | on blur, then live after an error; green check on success |
+| Validation | on blur, then live after an error; green check on success; submit re-checks all + error summary; server always validates |
 | Destructive | undo + visible countdown (modal/type-to-confirm only if irreversible); danger zone last |
 | Autosave | debounce ~800ms, honest state machine, offline queue |
 | Toasts | bottom-right desktop / top mobile, ≤3, severity timing, hover-pause, icon + color |
