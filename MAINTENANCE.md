@@ -22,6 +22,7 @@ Re-check these a couple of times a year, or when a project hits one.
 | **PWA tooling** | `ux-offline` | Workbox / `vite-plugin-pwa` / `next-pwa` evolve; the cache-strategy *decisions* hold, verify the current plugin/API when you wire a service worker. `idb` for IndexedDB is stable. |
 | **Realtime libs** | `ux-realtime` | Laravel Reverb/Echo, Pusher, native WS APIs shift; the poll→SSE→WS decision holds. SSE (`EventSource`) + `Last-Event-ID` are web standards and stable. |
 | **Observability vendors** | `app-observability` | Sentry SDK names/quotas and OpenTelemetry instrumentation packages change; `web-vitals` is stable. The signals (logs/metrics/traces + RUM + SLO + rollback) don't rot. |
+| **Forms standards** | `ux-forms` | Cites WCAG 2.2, NIST SP 800-63B-4 (final, Jul 2025: 15-char minimum single-factor, no composition rules, breached-list check) and the APG date-picker keys. Re-check when WCAG 3 or the next 800-63 revision lands. `appearance: base-select` is Chromium-only as of late 2026; drop the "where supported" caveat once other engines ship it. |
 
 ## Fixed in the v3.3.1 audit (for the record)
 - **Fonts weren't loaded** — `signature.css`/`theme.json` named Inter/Geist Mono but nothing imported them. Fixed: `signature.css` now has a fonts note with two load options; `platform-wordpress` notes the WP Font Library path. Set a `<link>`/self-host (preferred) or uncomment the `@import`.
@@ -63,6 +64,16 @@ frontmatter valid, no dangling skill refs, no missing assets — `av-production`
 ### Noted, not changed (watch when you next touch them)
 - `code-review/assets/code-review.yml` pins `anthropics/claude-code-action@v1` — it carries its own "verify the current version" note; confirm the action name/inputs when you wire CI.
 - Fonts (Inter/Geist Mono), Tailwind v4 path, MapLibre/OpenFreeMap, WP theme.json v3 — all still current per their rows above.
+
+## v3.27.1 (ux-forms review — fixes + researched staleness pass)
+- **Wrong figure:** "border-only red fails ~12% of users" → about 1 in 12 men and 1 in 200 women (MedlinePlus/NEI).
+- **Added accessible error wiring:** `for`/`id`, `aria-describedby` (error id only while shown), `aria-invalid`, required marked in text, error summary or first-field focus on failed submit, submit as the backstop to blur, server always validates, submit stays enabled. Plus `type`/`autocomplete` on every field (WCAG 1.3.5) and no repeated entry (3.3.7).
+- **Password was stale:** composition checklist + "entropy" meter → NIST SP 800-63B-4 (Jul 2025): length minimum (15 single-factor / 8 with MFA), ≥64 allowed, no composition rules, breached-list check, paste + managers allowed, `new-password`/`current-password`, no hints or forced rotation.
+- **OTP:** prefer one input (Chrome guidance), strip non-digits only for numeric codes, never `type="number"`, WebOTP SMS line, server rate-limits attempts (NIST); cut the unbacked "avoids 429 bans".
+- **Date picker:** known dates are typed (GOV.UK); presets only for range filters; cut the unbacked "≈90% of cases"; keyboard aligned to the APG example (Home/End, Shift+PageDown, Esc returns focus).
+- **File upload:** a real Choose-file button alongside the dropzone (WCAG 2.5.7), type/size checked before upload.
+- **States:** loading no longer "blocks input" (async checks never block typing; double-submit is handled at the button + server); disabled discouraged; focus ring cites 1.4.11/2.4.11/2.4.13. Select starts from native `<select>` (`appearance: base-select`). Reduced motion covers every animation.
+- `ux-foundations` Validation row updated to match.
 
 ## v3.17.1 (capcut-handoff → full event-edit builder)
 - Made `capcut-handoff` the **primary CapCut skill** (the user edits mostly in CapCut). New `capcut_build.py` builds a full draft from a JSON spec (`edit.example.json`): beat-synced cuts, per-clip trim + slow-mo, transitions, clip intros, Ken Burns keyframes, a music track with fades, OBB/CBB + subs with text animations, lower-thirds, and SRT captions, on separate tracks, reel or landscape.
